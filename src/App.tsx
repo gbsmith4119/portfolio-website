@@ -1,35 +1,68 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { Routes, Route } from "react-router-dom";
+
+import "./App.css";
+import Layout from "@/components/Layout";
+import NotFound from "@/pages/NotFound";
+
+import Home from "@/pages/Home";
+import Show from "@/pages/Show";
+import Studio from "@/pages/Studio";
+import Join from "@/pages/Join";
+import Art from "@/pages/Art";
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    <Routes>
+      <Route
+        path="/"
+        element={
+          <Layout>
+            <Home />
+          </Layout>
+        }
+      />
+      <Route
+        path="/show"
+        element={
+          <Layout>
+            <Show />
+          </Layout>
+        }
+      />
+      <Route
+        path="/studio"
+        element={
+          <Layout>
+            <Studio />
+          </Layout>
+        }
+      />
+      <Route
+        path="/join"
+        element={
+          <Layout>
+            <Join />
+          </Layout>
+        }
+      />
+      <Route
+        path="/art"
+        element={
+          <Layout>
+            <Art />
+          </Layout>
+        }
+      />
+      <Route
+        path="*"
+        element={
+          <Layout>
+            <NotFound />
+          </Layout>
+        }
+      />
+    </Routes>
+  );
 }
 
-export default App
+export default App;
