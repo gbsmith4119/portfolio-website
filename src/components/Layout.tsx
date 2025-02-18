@@ -1,16 +1,35 @@
-import Header from "@/components/Header";
-import { ReactNode } from "react";
+import Header from "@/sections/Header";
+import { ReactNode, useRef } from "react";
+import { LocomotiveScrollProvider } from "react-locomotive-scroll";
 
 interface LayoutProps {
   children: ReactNode;
-  fixedHeader?: boolean; // New prop to control fixed vs normal header
+  fixedHeader?: boolean;
 }
 
 export default function Layout({ children, fixedHeader = false }: LayoutProps) {
+  const containerRef = useRef(null);
+
   return (
-    <div className="flex flex-col min-h-screen text-near-black">
+    <>
       <Header fixedHeader={fixedHeader} />
-      <div className={`${fixedHeader ? "pt-100" : ""}`}>{children}</div>
-    </div>
+      <LocomotiveScrollProvider
+        options={{
+          smooth: true,
+          // ... all available Locomotive Scroll instance options
+        }}
+        containerRef={containerRef}
+      >
+        <div
+          data-scroll-container
+          ref={containerRef}
+          className={`flex flex-col min-h-screen min-w-screen overflow-x text-near-black ${
+            fixedHeader ? "" : ""
+          }`}
+        >
+          <div>{children}</div>
+        </div>
+      </LocomotiveScrollProvider>
+    </>
   );
 }

@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Pacifico&display=swap");
+@import url("https://use.typekit.net/mvl3gnr.css");
 @import "tailwindcss";
 
 @theme {
@@ -18,10 +20,40 @@
   h2 {
     @apply text-3xl sm:text-5xl font-semibold;
   }
+  h3 {
+    @apply text-2xl sm:text-4xl;
+  }
   p {
     @apply text-base sm:text-lg;
   }
   button {
     @apply px-4 py-2 border-2 border-s-near-black p-4;
   }
+}
+
+.pacifico-regular {
+  font-family: "Pacifico", serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.santelia-script {
+  font-family: "santelia-script", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+.santelia-script-light {
+  font-family: "santelia-script", sans-serif;
+  font-weight: 300;
+  font-style: normal;
+}
+
+.santelia-script-bold {
+  font-family: "santelia-script", sans-serif;
+  font-weight: 700;
+  font-style: normal;
+}
+
+h4 {
+  filter: drop-shadow(0 0 4rem var(--color-purple));
 }
