@@ -1,6 +1,7 @@
 import Header from "@/sections/Header";
 import { ReactNode, useRef } from "react";
 import { LocomotiveScrollProvider } from "react-locomotive-scroll";
+import { useLocation } from "react-router-dom";
 
 interface LayoutProps {
   children: ReactNode;
@@ -9,14 +10,16 @@ interface LayoutProps {
 
 export default function Layout({ children, fixedHeader = false }: LayoutProps) {
   const containerRef = useRef(null);
+  const location = useLocation();
 
   return (
     <>
       <Header fixedHeader={fixedHeader} />
       <LocomotiveScrollProvider
+        watch={[location.pathname]}
         options={{
           smooth: true,
-          // ... all available Locomotive Scroll instance options
+          lerp: 1,
         }}
         containerRef={containerRef}
       >
