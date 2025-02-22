@@ -8,6 +8,7 @@ import Show from "@/pages/Show/Show";
 import Studio from "@/pages/Studio/Studio";
 import Join from "@/pages/Join/Join";
 import Art from "@/pages/Art/Art";
+import Test from "./pages/Text";
 
 function App() {
   return (
@@ -49,6 +50,14 @@ function App() {
         element={
           <Layout>
             <Art />
+          </Layout>
+        }
+      />
+      <Route
+        path="/test"
+        element={
+          <Layout>
+            <Test />
           </Layout>
         }
       />

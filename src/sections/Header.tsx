@@ -64,8 +64,11 @@ export default function Header({ fixedHeader }: HeaderProps) {
           src={ConLogo}
           alt="Connection Animation Studios logo"
           className="h-auto w-12"
+          style={{ filter: "brightness(0) saturate(100%) invert(100%)" }}
         />
-        <h1 className="text-2xl font-bold ml-4">Connection Studios</h1>
+        <h1 className="text-2xl font-bold text-white ml-4 santelia-script">
+          Connection Studios
+        </h1>
       </Link>
 
       {/* Navigation (Right) */}
