@@ -1,12 +1,12 @@
-import Mountain2 from "@/assets/mountain2.jpg";
 import MeetTheCrew from "@/sections/MeetTheCrew";
 
 import AnimatedText from "@/components/AnimatedText";
+import MeetConnected from "@/sections/MeetConnected/MeetConnected";
 
 export default function Home() {
   return (
     <>
-      {/* Hero: CTA */}
+      {/* Hero: CTA  */}
       <section className="bg-light-purple h-screen w-full flex items-center justify-left">
         <div className="flex-co pl-10 sm:pl-30 mr-10">
           <div>
@@ -21,16 +21,14 @@ export default function Home() {
       </section>
 
       {/* Show: Goals, story, team, */}
+      <MeetConnected />
 
+      <br />
+      <br />
+      <br />
+      {/* Studio: Goals, story, team, */}
       <MeetTheCrew />
 
-      {/* Studio: Goals, story, team, */}
-      <section className="bg-light-purple h-screen w-full flex flex-col">
-        <h1 className="justify-center mx-auto mt-10">Our Studio, Connected</h1>
-        <div className="flex flex-wrap justify-left gap-4 ml-10 mt-10">
-          <h2>Goals</h2>
-        </div>
-      </section>
       {/* You: */}
     </>
   );
