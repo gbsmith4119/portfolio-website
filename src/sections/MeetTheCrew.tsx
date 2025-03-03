@@ -63,7 +63,7 @@ export default function MeetTheCrew() {
           duration: 0.6,
           ease: "power2.in",
         },
-        "<"
+        "<",
       )
       .add(() => {
         setCurrentMember(index);
@@ -82,7 +82,7 @@ export default function MeetTheCrew() {
           x: 0,
           duration: 1,
           ease: "power2.out",
-        }
+        },
       );
 
     crewTlRef.current = tl;
@@ -101,20 +101,20 @@ export default function MeetTheCrew() {
   }, []);
 
   return (
-    <div className="w-full h-screen flex flex-col items-center justify-center">
-      <h2 className="text-4xl font-bold text-center">Meet \"The Crew\"</h2>
-      <p className="text-lg text-center mb-4">
-        Ragtag teenagers who face an existential threat
+    <div className="flex h-screen w-full flex-col items-center justify-center">
+      <h2 className="text-center">
+        Meet <span className="text-purple font-bold italic">The Crew</span>
+      </h2>
+      <p className="mb-4 text-center text-lg">
+        6 ragtag teenagers who face an existential threat
       </p>
       <div
         ref={wrapperRef}
-        className="relative w-full max-h-screen flex items-center justify-center overflow-hidden transition-colors duration-500"
+        className="relative flex max-h-screen w-full items-center justify-center overflow-hidden transition-colors duration-500"
       >
         <div
           onClick={() => handleNavigation("prev")}
-          className="absolute left-0 w-[20%] h-full max-h-screen 
-          text-purple hover:text-amber-300 pacifico-regular drop-shadow-md 
-          flex justify-center items-center text-6xl cursor-pointer"
+          className="text-purple pacifico-regular absolute left-0 flex h-full max-h-screen w-[20%] cursor-pointer items-center justify-center text-6xl drop-shadow-md hover:text-amber-300"
         >
           {"<"}
         </div>
@@ -122,24 +122,21 @@ export default function MeetTheCrew() {
           <h1
             id="crew-member-name"
             ref={nameRef}
-            className="absolute top-[8%] text-7xl w-full text-center leading-tight
-            text-purple hover:text-amber-300 pacifico-regular drop-shadow-md z-10"
+            className="text-purple pacifico-regular absolute top-[8%] z-10 w-full text-center text-7xl leading-tight drop-shadow-md hover:text-amber-300"
           >
             {crewMembers[currentMember].name}
           </h1>
           <img
             onClick={() => playSound(crewMembers[currentMember].audio)}
             ref={charRef}
-            className="max-h-screen max-w-full object-contain object-bottom cursor-pointer"
+            className="max-h-screen max-w-full cursor-pointer object-contain object-bottom"
             src={crewMembers[currentMember].img}
             alt={`${crewMembers[currentMember].name} from Connected`}
           />
         </>
         <div
           onClick={() => handleNavigation("next")}
-          className="absolute right-0 w-[20%] h-full max-h-screen 
-          text-purple hover:text-amber-300 pacifico-regular drop-shadow-md 
-          flex justify-center items-center text-6xl cursor-pointer"
+          className="text-purple pacifico-regular absolute right-0 flex h-full max-h-screen w-[20%] cursor-pointer items-center justify-center text-6xl drop-shadow-md hover:text-amber-300"
         >
           {">"}
         </div>

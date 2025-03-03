@@ -22,12 +22,18 @@ interface ParalaxImageProps {
   offsetLayers?: number;
 }
 
-function ParalaxImage({ imgs, scale, aspect = 16 / 9, offsetLayers = 0 }: ParalaxImageProps) {
+function ParalaxImage({
+  imgs,
+  scale,
+  aspect = 16 / 9,
+  offsetLayers = 0,
+}: ParalaxImageProps) {
   const containerRef = useRef<HTMLDivElement>(null);
 
   useGSAP(() => {
     imgs.forEach((img, index) => {
-      const offset = ((img.offset || 0) - offsetLayers) / 100 * -window.innerHeight;
+      const offset =
+        (((img.offset || 0) - offsetLayers) / 100) * -window.innerHeight;
       gsap.set(`.parallax-img-${index}`, {
         y: offset,
       });
@@ -86,7 +92,7 @@ export default function MeetConnected() {
   }, []);
 
   return (
-    <section className="w-full flex flex-col bg-gradient-to-b from-light-purple to-[#488BF6]">
+    <div className="w-full flex flex-col bg-gradient-to-b from-light-purple to-[#488BF6]">
       <h1
         ref={headingRef}
         className="justify-center text-6xl mt-10 mx-auto pacifico-regular text-white text-outline tracking-widest drop-shadow-[4px_4px_0_var(--color-purple)]"
@@ -105,6 +111,6 @@ export default function MeetConnected() {
         aspect={16 / 9}
         offsetLayers={0}
       />
-    </section>
+    </div>
   );
 }
