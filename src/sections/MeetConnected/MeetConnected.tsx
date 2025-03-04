@@ -9,6 +9,10 @@ import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useRef } from "react";
 
+
+import { BackgroundBeamsWithCollision } from "@/components/ui/background-beams-with-collision";
+
+
 gsap.registerPlugin(ScrollTrigger);
 
 interface ParalaxImageProps {
@@ -93,12 +97,14 @@ export default function MeetConnected() {
 
   return (
     <div className="w-full flex flex-col bg-gradient-to-b from-light-purple to-[#488BF6]">
+
       <h1
         ref={headingRef}
         className="justify-center text-6xl mt-10 mx-auto pacifico-regular text-white text-outline tracking-widest drop-shadow-[4px_4px_0_var(--color-purple)]"
       >
         Connected
       </h1>
+
       <ParalaxImage
         imgs={[
           { name: DistantMountinas, distance: 100, offset: 0 },

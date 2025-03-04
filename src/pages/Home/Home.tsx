@@ -1,10 +1,14 @@
 import MeetTheCrew from "@/sections/MeetTheCrew";
 
 import Mountain from "@/assets/Mountain.jpg";
-import Mountain2 from "@/assets/Mountain2.jpg";
+
 
 import AnimatedText from "@/components/AnimatedText";
 import MeetConnected from "@/sections/MeetConnected/MeetConnected";
+
+// Fancy UI Testing
+import { RainSection } from "./RainSection";
+import { Cards } from "./Cards";
 
 export default function Home() {
   return (
@@ -23,21 +27,21 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Show: Goals, story, team, */}
       <MeetConnected />
+      {/*  Intro Section */}
+      <div className="inset-shadow-sm border-2 border-near-black bg-purple/80 max-w-2xl mx-auto my-10 rounded-[1rem]" >
+        <h2 className="italic text-center p-5">
+          "A show about{" "}
+          <AnimatedText
+            className="text-white "
+            words={["family", "loss", "mystery", "connection"]}
+            interval={2000}
+          />
+          "
+        </h2 ></div >
       <section className="p-10">
-        <div>
-          <h2 className="italic">
-            "A show about{" "}
-            <AnimatedText
-              className="text-purple"
-              words={["family", "loss", "mystery", "connection"]}
-              interval={2000}
-            />
-            "
-          </h2>
-        </div>
-        <div className="mt-10">
+
+        <div className="mt-10 max-w-2xl mx-auto">
           <h2 className="mb-2">Story</h2>
           <p className="border-purple border-l-2 pl-2">
             {/*TODO: fix text */}
