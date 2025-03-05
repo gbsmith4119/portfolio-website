@@ -1,4 +1,4 @@
-import ConLogo from "@/assets/ConLogo.svg";
+import ConnectedAnimation from "@/assets/logos/ConnectedAnimation.svg";
 import { Link } from "react-router-dom";
 import { gsap } from "gsap";
 import ScrollTrigger from "gsap/ScrollTrigger";
@@ -46,7 +46,7 @@ export default function Header({ fixedHeader }: HeaderProps) {
             end: "bottom",
             scrub: true, // Smooth transition based on scroll direction
           },
-        }
+        },
       );
     }
   }, []);
@@ -54,28 +54,28 @@ export default function Header({ fixedHeader }: HeaderProps) {
   return (
     <header
       ref={headerRef}
-      className={`z-10 backdrop-blur-sm bg-gradient-to-r from-purple/90 to-yellow/80 w-full flex flex-col sm:flex-row items-center justify-between p-3 sm:p-4 ${
+      className={`from-purple/90 to-yellow/80 z-10 flex w-full flex-col items-center justify-between bg-gradient-to-r p-3 backdrop-blur-sm sm:flex-row sm:p-4 ${
         fixedHeader ? "fixed" : ""
       }`}
     >
       {/* Logo & Title (Left) */}
       <Link to="/" className="flex items-center pb-2 sm:pb-0 sm:pl-5">
         <img
-          src={ConLogo}
+          src={ConnectedAnimation}
           alt="Connection Animation Studios logo"
           className="h-auto w-12"
           style={{ filter: "brightness(0) saturate(100%) invert(100%)" }}
         />
-        <h1 className="text-2xl font-bold text-white ml-4 santelia-script">
+        <h1 className="santelia-script ml-4 text-2xl font-bold text-white">
           Connection Studios
         </h1>
       </Link>
 
       {/* Navigation (Right) */}
-      <nav ref={navRef} className="flex gap-4 text-xl pr-0 sm:pr-5">
+      <nav ref={navRef} className="flex gap-4 pr-0 text-xl sm:pr-5">
         <Link
           to="/join"
-          className="hover:underline text-purple-600 px-4 outline-2"
+          className="px-4 text-purple-600 outline-2 hover:underline"
         >
           Join
         </Link>

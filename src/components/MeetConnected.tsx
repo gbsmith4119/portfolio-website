@@ -1,17 +1,13 @@
-import Birds from "./assets/background/Layer0.png";
-import Ground from "./assets/background/Layer1.png";
-import TownMountains from "./assets/background/Layer2.png";
-import Forest from "./assets/background/Layer3.png";
-import DistantMountinas from "./assets/background/Layer4.png";
+import Birds from "@/assets/images/MeetConnected/Layer0.png";
+import Ground from "@/assets/images/MeetConnected/Layer1.png";
+import TownMountains from "@/assets/images/MeetConnected/Layer2.png";
+import Forest from "@/assets/images/MeetConnected/Layer3.png";
+import DistantMountinas from "@/assets/images/MeetConnected/Layer4.png";
 
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useRef } from "react";
-
-
-import { BackgroundBeamsWithCollision } from "@/components/ui/background-beams-with-collision";
-
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -66,7 +62,7 @@ function ParalaxImage({
         <img
           src={img.name}
           key={index}
-          className={`parallax-img-${index} top-0 left-0 w-full h-full object-cover absolute`}
+          className={`parallax-img-${index} absolute top-0 left-0 h-full w-full object-cover`}
         />
       ))}
     </div>
@@ -91,16 +87,15 @@ export default function MeetConnected() {
           end: "top 20%",
           scrub: 2,
         },
-      }
+      },
     );
   }, []);
 
   return (
-    <div className="w-full flex flex-col bg-gradient-to-b from-light-purple to-[#488BF6]">
-
+    <>
       <h1
         ref={headingRef}
-        className="justify-center text-6xl mt-10 mx-auto pacifico-regular text-white text-outline tracking-widest drop-shadow-[4px_4px_0_var(--color-purple)]"
+        className="text-outline mx-auto mt-10 justify-center font-[Pacifico] text-6xl tracking-widest text-white drop-shadow-[4px_4px_0_var(--color-purple)]"
       >
         Connected
       </h1>
@@ -117,6 +112,6 @@ export default function MeetConnected() {
         aspect={16 / 9}
         offsetLayers={0}
       />
-    </div>
+    </>
   );
 }

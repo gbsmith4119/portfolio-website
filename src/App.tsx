@@ -3,24 +3,17 @@ import { Routes, Route } from "react-router-dom";
 import "./App.css";
 import Layout from "@/components/Layout";
 import NotFound from "@/pages/NotFound";
-import Home from "@/pages/Home/Home";
-import Show from "@/pages/Show/Show";
-import Studio from "@/pages/Studio/Studio";
-import Join from "@/pages/Join/Join";
-import Art from "@/pages/Art/Art";
+import Home from "@/pages/Home";
+import Show from "@/pages/Show";
+import Studio from "@/pages/Studio";
+import Join from "@/pages/Join";
+import Art from "@/pages/Art";
 import Test from "./pages/Text";
 
 function App() {
   return (
     <Routes>
-      <Route
-        path="/"
-        element={
-          <Layout>
-            <Home />
-          </Layout>
-        }
-      />
+      <Route path="/" element={<Home />} />
       <Route
         path="/show"
         element={

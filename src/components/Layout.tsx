@@ -1,4 +1,4 @@
-import Header from "@/sections/Header";
+import Header from "@/components/Header";
 import { ReactNode } from "react";
 
 interface LayoutProps {
