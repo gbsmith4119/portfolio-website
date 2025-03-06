@@ -42,8 +42,8 @@ function ParalaxImage({
         ease: "none",
         scrollTrigger: {
           trigger: containerRef.current,
-          start: "top 80%",
-          end: "bottom top",
+          start: "top bottom",
+          end: "top top",
           scrub: 2,
         },
       });
@@ -75,7 +75,7 @@ export default function MeetConnected() {
   useGSAP(() => {
     gsap.fromTo(
       headingRef.current,
-      { opacity: 0, y: -50 },
+      { opacity: 0, y: 100 },
       {
         opacity: 1,
         y: 0,
@@ -95,7 +95,7 @@ export default function MeetConnected() {
     <>
       <h1
         ref={headingRef}
-        className="text-outline mx-auto mt-10 justify-center font-[Pacifico] text-6xl tracking-widest text-white drop-shadow-[4px_4px_0_var(--color-purple)]"
+        className="mx-auto mt-30 justify-center font-[Pacifico] text-6xl tracking-widest text-white drop-shadow-[4px_4px_0_var(--color-purple)]"
       >
         Connected
       </h1>

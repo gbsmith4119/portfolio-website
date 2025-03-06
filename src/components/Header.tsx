@@ -1,84 +1,68 @@
-import ConnectedAnimation from "@/assets/logos/ConnectedAnimation.svg";
-import { Link } from "react-router-dom";
-import { gsap } from "gsap";
-import ScrollTrigger from "gsap/ScrollTrigger";
-import { useEffect, useRef } from "react";
+"use client";
 
-gsap.registerPlugin(ScrollTrigger);
+import { Link } from "react-router-dom";
+import { motion, useScroll, useTransform } from "motion/react";
 
 interface HeaderProps {
-  fixedHeader?: boolean;
+  slideIn?: boolean;
 }
 
-export default function Header({ fixedHeader }: HeaderProps) {
-  const headerRef = useRef<HTMLDivElement>(null);
-  const navRef = useRef<HTMLDivElement>(null);
+export default function Header({ slideIn = false }: HeaderProps) {
+  // Get scroll progress
+  const { scrollY } = useScroll();
 
-  useEffect(() => {
-    const header = headerRef.current;
+  // Define animation start and stop positions (pixels)
+  const startPosition = 0;
+  const endPosition = 300;
 
-    if (fixedHeader) {
-      ScrollTrigger.create({
-        start: "top top",
-        end: "bottom bottom",
-        onUpdate: (self) => {
-          if (self.direction === 1) {
-            // Scrolling down
-            gsap.to(header, { y: -100, duration: 0.5, ease: "power1.out" });
-          } else {
-            // Scrolling up
-            gsap.to(header, { y: 0, duration: 0.5, ease: "power1.out" });
-          }
-        },
-      });
-    } else {
-      return;
-      // Here if you want the other animation
-      gsap.fromTo(
-        header,
-        { y: 0 },
-        {
-          y: -100, // Move the header up when scrolling down
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: document.body,
-            start: "top+=50", // When the user scrolls 50px down
-            end: "bottom",
-            scrub: true, // Smooth transition based on scroll direction
-          },
-        },
-      );
-    }
-  }, []);
+  // Define initial and final positions based on `slideIn`
+  const initialTitleY = slideIn ? "30vh" : "0vh";
+  const initialNavY = slideIn ? "-20vh" : "0vh";
+
+  // Apply transforms dynamically
+  const titleY = useTransform(
+    scrollY,
+    [startPosition, endPosition],
+    [initialTitleY, "0vh"],
+  );
+  const navY = useTransform(
+    scrollY,
+    [startPosition, endPosition],
+    [initialNavY, "0vh"],
+  );
 
   return (
-    <header
-      ref={headerRef}
-      className={`from-purple/90 to-yellow/80 z-10 flex w-full flex-col items-center justify-between bg-gradient-to-r p-3 backdrop-blur-sm sm:flex-row sm:p-4 ${
-        fixedHeader ? "fixed" : ""
-      }`}
-    >
-      {/* Logo & Title (Left) */}
-      <Link to="/" className="flex items-center pb-2 sm:pb-0 sm:pl-5">
-        <img
-          src={ConnectedAnimation}
-          alt="Connection Animation Studios logo"
-          className="h-auto w-12"
-          style={{ filter: "brightness(0) saturate(100%) invert(100%)" }}
-        />
-        <h1 className="santelia-script ml-4 text-2xl font-bold text-white">
-          Connection Studios
-        </h1>
-      </Link>
-
-      {/* Navigation (Right) */}
-      <nav ref={navRef} className="flex gap-4 pr-0 text-xl sm:pr-5">
+    <header className="fixed top-0 left-0 z-49 flex h-25 w-full justify-between px-5 backdrop-blur-xl sm:h-15 md:px-10">
+      {/* Join Button on the Left */}
+      <motion.div
+        style={{ y: navY }}
+        className="translate-y-15 sm:translate-y-5"
+      >
         <Link
           to="/join"
-          className="px-4 text-purple-600 outline-2 hover:underline"
+          className="rect-button px-3 py-0 text-xl hover:underline"
         >
           Join
         </Link>
+      </motion.div>
+
+      {/* Animated Title - Centered Absolutely */}
+      <motion.div
+        style={{ y: titleY }}
+        className="absolute left-1/2 -translate-x-1/2 translate-y-3"
+      >
+        <Link to="/">
+          <span className="fancy-bright-grad font-[Pacifico] text-3xl tracking-wider whitespace-nowrap drop-shadow-md">
+            Connection Studios
+          </span>
+        </Link>
+      </motion.div>
+
+      {/* Navigation on the Right */}
+      <motion.nav
+        style={{ y: navY }}
+        className="flex translate-y-15 gap-4 justify-self-end text-xl sm:translate-y-5"
+      >
         <Link to="/show" className="hover:underline">
           Show
         </Link>
@@ -88,7 +72,7 @@ export default function Header({ fixedHeader }: HeaderProps) {
         <Link to="/art" className="hover:underline">
           Art
         </Link>
-      </nav>
+      </motion.nav>
     </header>
   );
 }

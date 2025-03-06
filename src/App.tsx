@@ -1,65 +1,68 @@
 import { Routes, Route } from "react-router-dom";
 
 import "./App.css";
-import Layout from "@/components/Layout";
+import Header from "@/components/Header";
 import NotFound from "@/pages/NotFound";
 import Home from "@/pages/Home";
+import Join from "@/pages/Join";
 import Show from "@/pages/Show";
 import Studio from "@/pages/Studio";
-import Join from "@/pages/Join";
 import Art from "@/pages/Art";
-import Test from "./pages/Text";
-
 function App() {
   return (
     <Routes>
-      <Route path="/" element={<Home />} />
       <Route
-        path="/show"
+        path="/"
         element={
-          <Layout>
-            <Show />
-          </Layout>
-        }
-      />
-      <Route
-        path="/studio"
-        element={
-          <Layout>
-            <Studio />
-          </Layout>
+          <>
+            <Header slideIn={true} />
+            <Home />
+          </>
         }
       />
       <Route
         path="/join"
         element={
-          <Layout>
+          <>
+            <Header />
             <Join />
-          </Layout>
+          </>
+        }
+      />
+      <Route
+        path="/show"
+        element={
+          <>
+            <Header />
+            <Show />
+          </>
+        }
+      />
+      <Route
+        path="/studio"
+        element={
+          <>
+            <Header />
+            <Studio />
+          </>
         }
       />
       <Route
         path="/art"
         element={
-          <Layout>
+          <>
+            <Header />
             <Art />
-          </Layout>
-        }
-      />
-      <Route
-        path="/test"
-        element={
-          <Layout>
-            <Test />
-          </Layout>
+          </>
         }
       />
       <Route
         path="*"
         element={
-          <Layout>
+          <>
+            <Header />
             <NotFound />
-          </Layout>
+          </>
         }
       />
     </Routes>

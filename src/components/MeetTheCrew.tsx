@@ -6,12 +6,9 @@ import { CardBody, CardContainer, CardItem } from "@/components/ui/3d-card";
 
 import { useRef } from "react";
 
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
 import { Link } from "react-router-dom";
 
-gsap.registerPlugin(ScrollTrigger, useGSAP);
+import { gsap } from "gsap";
 
 const crewMembers = [
   { name: "West", img: EzraImage, color: "#FFB6C1" },
@@ -25,7 +22,7 @@ const crewMembers = [
 export default function MeetTheCrew() {
   return (
     <>
-      <div className="mx-0 grid grid-cols-3 gap-6 py-20 sm:mx-20">
+      <div className="mx-3 grid max-w-3xl grid-cols-2 gap-3 self-center py-20 sm:grid-cols-3">
         {crewMembers.map((member, index) => (
           <CrewMemeber
             key={index}
@@ -91,31 +88,31 @@ export function CrewMemeber({ name, img, color, audio }: CrewMemberProps) {
     <CardContainer className="inter-var w-full">
       <CardBody
         style={{ backgroundColor: color }}
-        className={`group/card relative h-auto w-auto rounded-xl border border-black/[0.1] p-6 sm:w-[30rem] dark:border-white/[0.2] dark:bg-black dark:hover:shadow-2xl dark:hover:shadow-emerald-500/[0.1]`}
+        className={`group/card relative h-auto w-auto rounded-xl border border-black/[0.1] p-2 sm:w-[30rem] dark:border-white/[0.2] dark:bg-black dark:hover:shadow-2xl dark:hover:shadow-emerald-500/[0.1]`}
       >
         <CardItem
           translateZ="50"
-          className="justify-self-center font-[Pacifico] text-xl"
+          className="sm:5xl justify-self-center font-[Pacifico] text-3xl"
         >
           {name}
         </CardItem>
 
-        <CardItem translateZ="100" className="mt-4 w-full">
+        <CardItem translateZ="100" className="h-full object-contain">
           <img
             src={img}
             height="1000"
             width="1000"
-            className="border-near-black h-60 w-full border-b-0 object-cover group-hover/card:drop-shadow-xl"
+            className="border-near-black min-h-[40vh] border-b-0 object-cover group-hover/card:drop-shadow-xl"
             alt={`The character ${name} from Connected.`}
           />
         </CardItem>
-        <div className="mt-6 flex items-center justify-between">
+        <div className="mt-6 flex flex-col items-center justify-between md:flex-row">
           <CardItem
             translateZ={20}
             as="p"
             href="https://twitter.com/mannupaaji"
             target="__blank"
-            className="rounded-xl px-4 py-2 text-xs font-normal dark:text-white"
+            className="justify-start self-center rounded-xl p-0 py-3 text-xs font-normal sm:pl-3 dark:text-white"
           >
             Voice Actor{" "}
             <span className="drop-shadow-md">{audio ? "✅" : "❌"}</span>
@@ -125,7 +122,7 @@ export function CrewMemeber({ name, img, color, audio }: CrewMemberProps) {
               translateZ={20}
               as="div"
               onClick={() => audio && playSound(audio)}
-              className="rounded-xl bg-black px-4 py-2 text-xs font-bold text-white dark:bg-white dark:text-black"
+              className="rounded-md bg-black px-2 py-1 text-center text-xs font-bold text-white sm:rounded-xl sm:px-4 sm:py-2 dark:bg-white dark:text-black"
             >
               Listen
             </CardItem>
@@ -134,9 +131,9 @@ export function CrewMemeber({ name, img, color, audio }: CrewMemberProps) {
               translateZ={20}
               as={Link}
               to="/join"
-              className="rounded-xl bg-black px-4 py-2 text-xs font-bold text-white dark:bg-white dark:text-black"
+              className="rounded-md bg-black px-2 py-1 text-center text-xs font-bold text-white sm:rounded-xl sm:px-4 sm:py-2 dark:bg-white dark:text-black"
             >
-              Voice {name}
+              Voice {name}!
             </CardItem>
           )}
         </div>
