@@ -9,7 +9,10 @@
     }
   ],
   "compilerOptions": {
+    "jsx": "react-jsx",
+    "lib": ["ES2020", "DOM", "DOM.Iterable"],
     "baseUrl": ".",
+    "types": ["react"],
     "paths": {
       "@/*": ["./src/*"],
       "@icons/*": ["src/assets/icons/*"],

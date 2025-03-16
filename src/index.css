@@ -62,6 +62,6 @@
     @apply text-stroke-1 text-stroke-near-black text-black/0;
   }
   .fancy-bright-grad {
-    @apply from-bright-purple via-light-yellow to-yellow bg-gradient-to-r bg-[conic-gradient(at_50%_50%,_blue_500_0deg,_green_500_50deg,_purple_500_100deg)] bg-clip-text text-transparent drop-shadow-sm;
+    @apply from-bright-purple to-yellow bg-gradient-to-r bg-[conic-gradient(at_50%_50%,_blue_500_0deg,_green_500_50deg,_purple_500_100deg)] bg-clip-text text-transparent drop-shadow-sm;
   }
 }
