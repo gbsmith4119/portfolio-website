@@ -1,72 +1,68 @@
 import { Routes, Route } from "react-router-dom";
 
 import "./App.css";
-import Layout from "@/components/Layout";
+import Header from "@/components/Header";
 import NotFound from "@/pages/NotFound";
-import Home from "@/pages/Home/Home";
-import Show from "@/pages/Show/Show";
-import Studio from "@/pages/Studio/Studio";
-import Join from "@/pages/Join/Join";
-import Art from "@/pages/Art/Art";
-import Test from "./pages/Text";
-
+import Home from "@/pages/Home";
+import Join from "@/pages/Join";
+import Show from "@/pages/Show";
+import Studio from "@/pages/Studio";
+import Art from "@/pages/Art";
 function App() {
   return (
     <Routes>
       <Route
         path="/"
         element={
-          <Layout>
+          <>
+            <Header slideIn={true} />
             <Home />
-          </Layout>
-        }
-      />
-      <Route
-        path="/show"
-        element={
-          <Layout>
-            <Show />
-          </Layout>
-        }
-      />
-      <Route
-        path="/studio"
-        element={
-          <Layout>
-            <Studio />
-          </Layout>
+          </>
         }
       />
       <Route
         path="/join"
         element={
-          <Layout>
+          <>
+            <Header />
             <Join />
-          </Layout>
+          </>
+        }
+      />
+      <Route
+        path="/show"
+        element={
+          <>
+            <Header />
+            <Show />
+          </>
+        }
+      />
+      <Route
+        path="/studio"
+        element={
+          <>
+            <Header />
+            <Studio />
+          </>
         }
       />
       <Route
         path="/art"
         element={
-          <Layout>
+          <>
+            <Header />
             <Art />
-          </Layout>
-        }
-      />
-      <Route
-        path="/test"
-        element={
-          <Layout>
-            <Test />
-          </Layout>
+          </>
         }
       />
       <Route
         path="*"
         element={
-          <Layout>
+          <>
+            <Header />
             <NotFound />
-          </Layout>
+          </>
         }
       />
     </Routes>

@@ -11,7 +11,9 @@ export default defineConfig({
   ],
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, 'src'), // Alias @ → src/
+      '@': path.resolve(__dirname, 'src'),
+      "@icons": path.resolve(__dirname, "src/assets/icons"),
+      "@art": path.resolve(__dirname, "src/assets/images/art"),
     },
   },
 })

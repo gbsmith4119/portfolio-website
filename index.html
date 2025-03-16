@@ -1,16 +1,21 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/react.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Connection Studios</title>
+  </head>
 
-<head>
-  <meta charset="utf-8" />
-  <link rel="icon" type="image/svg+xml" href="/react.svg" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Connection Studios</title>
-</head>
-
-<body>
-  <div id="root"></div>
-  <script type="module" src="/src/main.tsx"></script>
-</body>
-
+  <body>
+    <!-- Netlify will detect this form during the build -->
+    <form name="signup" netlify netlify-honeypot="bot-field" hidden>
+      <input type="text" name="firstname" />
+      <input type="text" name="lastname" />
+      <input type="email" name="email" />
+      <input type="text" name="roles" />
+    </form>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>
