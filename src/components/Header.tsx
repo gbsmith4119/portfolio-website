@@ -63,12 +63,6 @@ export default function Header({ slideIn = false }: HeaderProps) {
         style={{ y: navY }}
         className="flex translate-y-15 gap-4 justify-self-end text-xl sm:translate-y-5"
       >
-        <Link to="/show" className="hover:underline">
-          Show
-        </Link>
-        <Link to="/studio" className="hover:underline">
-          Studio
-        </Link>
         <Link to="/art" className="hover:underline">
           Art
         </Link>

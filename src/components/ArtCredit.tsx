@@ -1,6 +1,9 @@
 import { Link } from "react-router-dom";
 import { motion } from "motion/react";
 import { Artist } from "@/constants/studioArtists";
+import { IconBrandInstagram } from "@tabler/icons-react";
+
+
 
 export interface ArtCreditProps {
   artist: Artist;
@@ -33,7 +36,7 @@ export function ArtCreditCoin({ artist }: ArtCreditProps) {
         />
         {/* Artist Name (Appears on Hover) */}
         <span className="relative text-nowrap">{artist.name}</span>
-        {artist.primaryURLIcon()}
+        <IconBrandInstagram size={32} />
         <span />
       </Link>
     </motion.div>

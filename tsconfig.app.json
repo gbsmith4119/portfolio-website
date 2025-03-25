@@ -15,6 +15,7 @@
     "jsx": "react-jsx",
     /* Linting */
     "strict": true,
+    "types": ["react"],
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,

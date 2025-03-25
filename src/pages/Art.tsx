@@ -32,7 +32,7 @@ const cards = [
         <p>Valentines Day!</p>
       </>
     ),
-    className: "md:col-span-2",
+    className: "col-span-1",
     thumbnail: AbsValentine,
   },
   {
@@ -65,7 +65,7 @@ const cards = [
         <p>Just Enoch and Petals</p>
       </>
     ),
-    className: "md:col-span-2",
+    className: "col-span-1",
     thumbnail: EnochAndPetals,
   },
 ];
