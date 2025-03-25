@@ -17,6 +17,7 @@
       "@/*": ["./src/*"],
       "@icons/*": ["src/assets/icons/*"],
       "@art/*": ["src/assets/images/art/*"]
-    }
+    },
+    "typeRoots": ["./node_modules/@types", "./src/types"]
   }
 }

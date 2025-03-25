@@ -3,6 +3,8 @@ import { motion } from "motion/react";
 import { Artist } from "@/constants/studioArtists";
 import { IconBrandInstagram } from "@tabler/icons-react";
 
+
+
 export interface ArtCreditProps {
   artist: Artist;
 }

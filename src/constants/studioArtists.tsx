@@ -1,4 +1,5 @@
-import darbieImg from "@/assets/images/MeetTheTeam/Team_Member_Darbie.png"; // Import images properly
+import darbieImg from "@/assets/images/MeetTheTeam/Darbie.jpg"; // Import images properly
+import AbsoladiImg from "@/assets/images/MeetTheTeam/Absoladi.jpg";
 
 export interface Artist {
   name: string;
@@ -10,7 +11,7 @@ export interface Artist {
 export const studioArtists: Record<string, Artist> = {
   Absoladi: {
     name: "Absoladi",
-    avatar: "https://randomuser.me/api/portraits/thumb/men/2.jpg",
+    avatar: AbsoladiImg,
     primaryURL: "https://www.instagram.com/absoladi_art/",
     color: "#bc6d60",
   },
@@ -21,3 +22,5 @@ export const studioArtists: Record<string, Artist> = {
     color: "#f8ba17",
   },
 };
+
+
