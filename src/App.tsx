@@ -6,7 +6,7 @@ import NotFound from "@/pages/NotFound";
 import Home from "@/pages/Home";
 import Contact from "@/pages/Contact";
 import ProjectHome from "./pages/projects/ProjectHome.tsx";
-import ProjectShell from "./pages/projects/ProjectShell.tsx";
+import ProjectShell from "./pages/ProjectShell.tsx";
 
 function App() {
   return (

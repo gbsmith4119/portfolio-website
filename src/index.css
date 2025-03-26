@@ -56,7 +56,7 @@
     @apply pt-2 pb-4 text-lg sm:text-4xl md:text-2xl;
   }
   p {
-    @apply text-md pt-2 pb-4 text-base md:text-lg;
+    @apply pt-2 pb-4 text-base text-sm md:text-lg;
   }
 }
 

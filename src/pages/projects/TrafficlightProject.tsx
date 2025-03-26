@@ -2,9 +2,9 @@ import { useState } from "react";
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 import { oneDark } from "react-syntax-highlighter/dist/esm/styles/prism";
 
-import Wiring from "@/pages/projects/TrafficlightProject/Wiring.png";
-import Board from "@/pages/projects/TrafficlightProject/Board.jpg";
-import BoardAbove from "@/pages/projects/TrafficlightProject/BoardAbove.jpg";
+import Wiring from "@/assets/images/Wiring.png";
+import Board from "@/assets/images/Board.jpg";
+import BoardAbove from "@/assets/images/BoardAbove.jpg";
 
 // Simple code block with copy functionality
 function CodeBlock({ code }: { code: string }) {

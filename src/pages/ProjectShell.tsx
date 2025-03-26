@@ -1,6 +1,6 @@
 import { Link, Outlet, useParams } from "react-router-dom";
 import { Suspense, lazy } from "react";
-import { projectList } from "./projectList";
+import { projectList } from "./projects/projectList";
 
 const ProjectDetail = () => {
   const { projectName } = useParams();
@@ -8,7 +8,7 @@ const ProjectDetail = () => {
 
   if (!project) return <div>Project not found</div>;
 
-  const Component = lazy(() => import(`./${project.component}`));
+  const Component = lazy(() => import(`./projects/${project.component}.tsx`));
 
   return (
     <Suspense fallback={<div>Loading...</div>}>
