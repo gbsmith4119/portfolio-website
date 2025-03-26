@@ -16,52 +16,49 @@
   font-style: normal;
 }
 
-@theme {
-  --color-purple: #8f7ce3;
-  --color-light-purple: #e2dcf2;
-  --color-green: #677340;
-  --color-light-green: #bcc8a1;
-  --color-yellow: #ffb200;
-  --color-light-yellow: #f0cf90;
-  --color-gray: #cec8c8;
-  --color-near-black: #210e3f;
+@font-face {
+  font-family: "JetBrainsMono";
+  src: url("/src/assets/fonts/JetBrainsMono[wght].ttf") format("truetype");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
 
-  --color-bright-purple: #bf29ff;
+@font-face {
+  font-family: "JetBrainsMono";
+  src: url("/src/assets/fonts/JetBrainsMono-Italic[wght].ttf")
+    format("truetype");
+  font-weight: 100 800;
+  font-style: italic;
+  font-display: swap;
+}
+
+@theme {
+  --color-blush: #de6c83;
+  --color-sand: #f8f6f2;
+  --color-richblack: #031926;
+  --color-moonstone: #2ab7ca;
+  --color-chao: #9b7e46;
 }
 
 @layer base {
   body {
-    @apply text-near-black;
-    font-family: "Inter", sans-serif;
+    @apply text-richblack bg-sand;
+    font-family: "JetBrainsMono", monospace;
   }
   h1 {
-    @apply text-4xl font-bold sm:text-6xl;
+    @apply pt-4 pb-6 text-2xl font-bold sm:text-6xl md:text-4xl;
   }
   h2 {
-    @apply text-3xl font-semibold sm:text-5xl;
+    @apply pt-3 pb-5 text-xl font-semibold sm:text-5xl md:text-3xl;
   }
   h3 {
-    @apply text-2xl sm:text-4xl;
-  }
-  h4 {
-    filter: drop-shadow(0 0 4rem var(--color-purple));
+    @apply pt-2 pb-4 text-lg sm:text-4xl md:text-2xl;
   }
   p {
-    @apply text-base sm:text-lg;
+    @apply text-md pt-2 pb-4 text-base md:text-lg;
   }
 }
 
 @layer utilities {
-  .connected-font {
-    @apply font-[Pacifico] tracking-widest text-white drop-shadow-[4px_4px_0_var(--color-purple)];
-  }
-  .rect-button {
-    @apply border-near-black outline-near-black h-fit w-fit px-4 py-2 font-normal outline-2;
-  }
-  .clear-text {
-    @apply text-stroke-1 text-stroke-near-black text-black/0;
-  }
-  .fancy-bright-grad {
-    @apply from-bright-purple to-yellow bg-gradient-to-r bg-[conic-gradient(at_50%_50%,_blue_500_0deg,_green_500_50deg,_purple_500_100deg)] bg-clip-text text-transparent drop-shadow-sm;
-  }
 }

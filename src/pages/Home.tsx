@@ -1,55 +1,39 @@
-import Mountain from "@/assets/images/Mountain.jpg";
-
-import MeetConnected from "@/components/MeetConnected";
-import MeetTheCrew from "@/components/MeetTheCrew";
-import JoinForm from "@/pages/Join";
+import ContactForm from "@/pages/Contact";
+import HeroImage from "@/assets/images/HeroImage.jpg";
+import Typewriter from "typewriter-effect";
 
 export default function Home() {
   return (
     <>
-      <section className="justify-left w-full flex-row items-center bg-gradient-to-b from-[#cbdefd] via-[#488bf6] via-70% to-[#a4c7ff]">
-        <div className="align-center flex h-screen items-center">
-          <h1 className="mx-auto px-10 font-[Pacifico] text-4xl">
-            Building a Show Like No Other
+      <section className="text-sand relative flex h-screen flex-col justify-center pt-20">
+        {/* Background Image */}
+        <div
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+          style={{ backgroundImage: `url(${HeroImage})` }}
+        />
+        {/* Gray Overlay */}
+        <div className="absolute inset-0 bg-gray-900 opacity-50" />
+        {/* Content */}
+        <div className="relative mx-10 grid grid-cols-1 gap-5 md:grid-cols-2">
+          <h1 className="text-6xl font-normal whitespace-pre-line md:text-center md:text-8xl">
+            <Typewriter
+              onInit={(typewriter) => {
+                typewriter.typeString("Grayson\nSmith").pauseFor(1000).start();
+              }}
+              options={{ autoStart: true, loop: false, delay: 100 }}
+            />
           </h1>
-        </div>
-        <div className="flex w-full flex-col">
-          <MeetConnected />
-        </div>
-      </section>
-      <section className="flex w-full flex-col justify-center">
-        <h2 className="my-30 px-5 text-center text-2xl">
-          <span className="fancy-bright-grad">
-            Man <span className="text-near-black">vs</span> Fae
-          </span>
-          : The War That Shouldn't Have Started
-        </h2>
-        <div className="mx-atuo max-w-5xl self-center px-10 md:px-20">
-          <h2>Synopsis</h2>
-          <div className="mt-3 grid grid-cols-1 gap-4 md:grid-cols-2">
-            <p className="md:mr-5">
-              Fairies had occupied the continent for generations, unbothered by
-              the growth of society. When a civil war suddenly rages across the
-              land, The Crew thrives in their small town of{" "}
-              <span className="underline">Greenbrook</span>. The teenagers grow
-              curious when they uncover secrets about the war, but not everyone
-              is on the same page. As the bigger picture comes into view,
-              friends must band together and support each other while sorrow,
-              grief, and mystery shroud the truth.
-            </p>
-            <img className="w-full object-cover" src={Mountain} />
+          <div className="flex items-center md:pl-10">
+            Code • Logic • Impact
+            <br />
+            Computer Engineering Student & Builder
           </div>
         </div>
-        <h2 className="mt-30 px-5 text-center">
-          Who is <span className="fancy-bright-grad">The Crew</span>?
-        </h2>
-        <MeetTheCrew />
+        <p className="absolute bottom-10 left-1/2 -translate-x-1/2 transform text-xl">
+          ↓ read more
+        </p>
       </section>
-
-      <h2 className="mt-30 px-5 text-center text-2xl">
-        How Can You <span className="fancy-bright-grad">Join</span>?
-      </h2>
-      <JoinForm />
+      <ContactForm />
     </>
   );
 }

@@ -4,10 +4,10 @@ import "./App.css";
 import Header from "@/components/Header";
 import NotFound from "@/pages/NotFound";
 import Home from "@/pages/Home";
-import Join from "@/pages/Join";
-import Show from "@/pages/Show";
-import Studio from "@/pages/Studio";
-import Art from "@/pages/Art";
+import Contact from "@/pages/Contact";
+import ProjectHome from "./pages/projects/ProjectHome.tsx";
+import ProjectShell from "./pages/projects/ProjectShell.tsx";
+
 function App() {
   return (
     <Routes>
@@ -15,44 +15,34 @@ function App() {
         path="/"
         element={
           <>
-            <Header slideIn={true} />
+            <Header />
             <Home />
           </>
         }
       />
       <Route
-        path="/join"
+        path="/projects"
         element={
           <>
             <Header />
-            <Join />
+            <ProjectShell />
           </>
         }
-      />
+      >
+        <Route index element={<ProjectHome />} /> {/* Index page */}
+        <Route
+          path=":projectName"
+          element={<ProjectShell.ProjectDetail />}
+        />{" "}
+        {/* Dynamic page */}
+      </Route>
+      <Route path="*" element={<NotFound />} />
       <Route
-        path="/show"
+        path="/contact"
         element={
           <>
             <Header />
-            <Show />
-          </>
-        }
-      />
-      <Route
-        path="/studio"
-        element={
-          <>
-            <Header />
-            <Studio />
-          </>
-        }
-      />
-      <Route
-        path="/art"
-        element={
-          <>
-            <Header />
-            <Art />
+            <Contact />
           </>
         }
       />

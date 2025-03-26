@@ -1,7 +1,7 @@
 "use client";
 import React from "react";
 import { Label } from "@/components/ui/label";
-import { Input, Popover } from "@/components/ui/form-inputs";
+import { Input, Textarea } from "@/components/ui/form-inputs";
 import { cn } from "@/lib/utils";
 import { useState } from "react";
 
@@ -9,13 +9,13 @@ export default function Join() {
   return (
     <>
       <div className="item-center flex flex-col py-30">
-        <JoinForm />
+        <ContactForm />
       </div>
     </>
   );
 }
 
-const JoinForm: React.FC = () => {
+const ContactForm: React.FC = () => {
   const [formSubmitted, setFormSubmitted] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -27,7 +27,7 @@ const JoinForm: React.FC = () => {
       const response = await fetch("/", {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams(formData as any).toString(),
+        body: new URLSearchParams(formData as never).toString(),
       });
 
       if (response.ok) {
@@ -44,11 +44,12 @@ const JoinForm: React.FC = () => {
   return (
     <div className="shadow-input mx-auto w-full max-w-md rounded-none bg-white p-4 md:rounded-2xl md:p-8 dark:bg-black">
       <h2 className="text-xl font-bold text-neutral-800 dark:text-neutral-200">
-        Get <span className="fancy-bright-grad">Connected</span>
+        Get in touch
       </h2>
       <p className="mt-2 max-w-sm text-sm text-neutral-600 dark:text-neutral-300">
-        Tell us what you're interested in, and we'll get you started with our
-        team of expert creators.
+        I'm always excited to connect with new people! Whether you're interested
+        in collaborating on a project, have a question, or just want to say hi,
+        feel free to reach out. I'll get back to you as soon as I can.
       </p>
       {formSubmitted && (
         <div className="mt-4 rounded-md bg-green-100 p-4 text-green-800">
@@ -59,34 +60,26 @@ const JoinForm: React.FC = () => {
         <div className="mb-4 flex flex-col space-y-2 md:flex-row md:space-y-0 md:space-x-2">
           <LabelInputContainer>
             <Label htmlFor="firstname">First name</Label>
-            <Input id="firstname" placeholder="Summer" type="text" />
+            <Input id="firstname" placeholder="Your" type="text" />
           </LabelInputContainer>
           <LabelInputContainer>
             <Label htmlFor="lastname">Last name</Label>
-            <Input id="lastname" placeholder="Parks" type="text" />
+            <Input id="lastname" placeholder="Name" type="text" />
           </LabelInputContainer>
         </div>
-        <LabelInputContainer className="mb-8">
-          <Label htmlFor="teamroles">Roles your're interested in</Label>
-          <Popover
-            name="teamroles"
-            options={["🌠 Animatior", "🎧 Voice Actor", "✒️ Line Artist"]}
-            multiple={true}
-          />
-        </LabelInputContainer>
         <LabelInputContainer className="mb-4">
           <Label htmlFor="email">Email Address</Label>
-          <Input
-            id="email"
-            placeholder="awesome.artist@gmail.com"
-            type="email"
-          />
+          <Input id="email" placeholder="you@your-co.com" type="email" />
+        </LabelInputContainer>
+        <LabelInputContainer className="mb-4">
+          <Label htmlFor="message">Message</Label>
+          <Textarea id="message" placeholder="Your message here..." rows={4} />
         </LabelInputContainer>
         <button
           className="group/btn relative block h-10 w-full rounded-md bg-gradient-to-br from-black to-neutral-600 font-medium text-white shadow-[0px_1px_0px_0px_#ffffff40_inset,0px_-1px_0px_0px_#ffffff40_inset] dark:bg-zinc-800 dark:from-zinc-900 dark:to-zinc-900 dark:shadow-[0px_1px_0px_0px_var(--zinc-800)_inset,0px_-1px_0px_0px_var(--zinc-800)_inset]"
           type="submit"
         >
-          Start Creating &rarr;
+          Connect &rarr;
           <BottomGradient />
         </button>
       </form>

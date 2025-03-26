@@ -66,7 +66,7 @@ export interface DropdownProps {
 }
 
 const Dropdown = React.forwardRef<HTMLDivElement, DropdownProps>(
-  ({ options, name, defaultValue, onSelect }) => {
+  ({ options, name, defaultValue, onSelect }, ref) => {
     const radius = 100;
     const [visible, setVisible] = React.useState(false);
     const [open, setOpen] = React.useState(false);
@@ -96,7 +96,7 @@ const Dropdown = React.forwardRef<HTMLDivElement, DropdownProps>(
     }
 
     return (
-      <div className="relative w-full">
+      <div className="relative w-full" ref={ref}>
         {/* Hidden input to ensure form submission */}
         <input type="hidden" name={name} value={selected} />
 
@@ -156,7 +156,7 @@ export interface PopoverProps {
 }
 
 const Popover = React.forwardRef<HTMLDivElement, PopoverProps>(
-  ({ options, name, multiple = false, defaultValue = [], onSelect }) => {
+  ({ options, name, multiple = false, defaultValue = [], onSelect }, ref) => {
     const isMultiple = multiple;
     const [selected, setSelected] = React.useState<string[]>(
       Array.isArray(defaultValue) ? defaultValue : [defaultValue],
@@ -178,7 +178,7 @@ const Popover = React.forwardRef<HTMLDivElement, PopoverProps>(
     }
 
     return (
-      <div className="w-full">
+      <div className="w-full" ref={ref}>
         {/* Hidden Inputs for Form Submission */}
         {selected.map((value, index) => (
           <input key={index} type="hidden" name={name} value={value} />
@@ -208,6 +208,23 @@ const Popover = React.forwardRef<HTMLDivElement, PopoverProps>(
     );
   },
 );
+const Textarea = React.forwardRef<
+  HTMLTextAreaElement,
+  React.TextareaHTMLAttributes<HTMLTextAreaElement>
+>(({ className, ...props }, ref) => {
+  return (
+    <textarea
+      ref={ref}
+      className={cn(
+        `shadow-input dark:placeholder-text-neutral-600 flex w-full rounded-md border-none bg-gray-50 px-3 py-2 text-sm text-black transition duration-400 placeholder:text-neutral-400 focus-visible:ring-[2px] focus-visible:ring-neutral-400 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 dark:bg-zinc-800 dark:text-white dark:shadow-[0px_0px_1px_1px_var(--neutral-700)] dark:focus-visible:ring-neutral-600`,
+        className,
+      )}
+      {...props}
+    />
+  );
+});
+
+Textarea.displayName = "Textarea";
 
 Popover.displayName = "Popover";
 
@@ -215,4 +232,4 @@ Dropdown.displayName = "Dropdown";
 
 Input.displayName = "Input";
 
-export { Input, Dropdown, Popover };
+export { Input, Dropdown, Popover, Textarea };
