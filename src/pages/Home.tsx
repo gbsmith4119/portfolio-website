@@ -24,9 +24,9 @@ export default function Home() {
             />
           </h1>
           <div className="flex items-center md:pl-10">
-            Code • Logic • Impact
+            Design • Code • Impact
             <br />
-            Computer Engineering Student & Builder
+            Computer Engineering Student & Maker
           </div>
         </div>
         <p className="absolute bottom-10 left-1/2 -translate-x-1/2 transform text-xl">
