@@ -16,7 +16,7 @@ export const projectList: ProjectInfo[] = [
       "A Python-based tool that automates the creation of truth tables for logical expressions, eliminating the exponential headache of manual table generation.",
   },
   {
-    name: "Solidwork Projects",
+    name: "Solidworks Projects",
     path: "solidworks",
     image: "@/assets/images/Mountain.jpg",
     component: "SolidworksProjects",
@@ -29,6 +29,6 @@ export const projectList: ProjectInfo[] = [
     image: "@/assets/images/Mountain2.jpg",
     component: "TrafficlightProject",
     description:
-      "A Python-based project that simulates a traffic light system, demonstrating control flow and state management.",
+      "A C-based project that simulates a traffic light system, demonstrating embedded systems design and implementation.",
   },
 ];
