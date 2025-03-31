@@ -5,17 +5,28 @@ import FEA_Img from "@/assets/images/solidworks/gsmith_P3_FEA_Analysis.png";
 
 export default function SolidworksProjects() {
   return (
-    <div className="min-h-screen bg-light px-4 py-8">
-      <h1>Project 1</h1>
-      <p>A trophy from </p>
+    <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+      <div>
+        <h3>Project 1</h3>
+        <p>A trophy from </p>
+      </div>
       <MediaList mediaFiles={[
         CupAnimation,
       ]} />
-      <h1 >Project 2</h1>
+
+
+      <div>
+        <h3>Project 2</h3>
+        <p>A trophy from </p>
+      </div>
       <MediaList mediaFiles={[
         P1Img,
       ]} />
-      <h1 >Project 3</h1>
+
+      <div>
+        <h3>Project 3</h3>
+        <p>A trophy from </p>
+      </div>
       <MediaList mediaFiles={[
         FEA_Img,
       ]} />
