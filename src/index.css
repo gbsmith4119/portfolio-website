@@ -59,11 +59,15 @@
   }
 
   h2 {
-    @apply pt-3 pb-5 text-xl font-semibold sm:text-5xl md:text-3xl;
+    @apply pt-3 pb-5 text-xl font-bold sm:text-5xl md:text-3xl;
   }
 
   h3 {
-    @apply pt-2 pb-4 text-lg sm:text-4xl md:text-2xl;
+    @apply pt-2 pb-4 text-lg sm:text-4xl md:text-2xl text-blue-900 font-bold;
+  }
+
+  h4 {
+    @apply text-blue-500 font-semibold;
   }
 
   p {

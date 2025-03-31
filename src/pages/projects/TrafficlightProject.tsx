@@ -34,22 +34,22 @@ function CodeBlock({ code }: { code: string }) {
 export default function TrafficlightProject() {
   return (
     <section className="p-4">
-      <h2 className="mb-2 text-xl font-bold">LAB 6 - ENEE 211</h2>
+      <h3 className="mb-2 text-xl font-bold">Trafficlight Project - LAB 6 - ENEE 211</h3>
       <p className="mb-4">Grayson Smith and Gabrielle Rodriguez</p>
 
-      <h3 className="mb-2 text-lg font-semibold">Abstract</h3>
+      <h4 className="mb-2 text-lg font-semibold">Abstract</h4>
       <p className="mb-4">
         Using the PIC32MX150F128D, MPLAB X IDE, PICkit debugger, three LEDs, and
         a 10kΩ resistor, we simulated a stop light embedded system.
       </p>
 
-      <h3 className="mb-2 text-lg font-semibold">Objective</h3>
+      <h4 className="mb-2 text-lg font-semibold">Objective</h4>
       <p className="mb-4">
         Design a stop light using programming and circuit knowledge. The system
         should cycle between red, yellow, and green lights on a breadboard.
       </p>
 
-      <h3 className="mb-2 text-lg font-semibold">Process</h3>
+      <h4 className="mb-2 text-lg font-semibold">Process</h4>
       <p className="mb-4">
         We began by picking three adjacent digital pins on the PIC32 (pins 36,
         37, and 38) to drive each LED’s anode. The LEDs share a common pull-down
@@ -60,7 +60,7 @@ export default function TrafficlightProject() {
       </p>
 
       {/* Code Section in Multiple Snippets */}
-      <h3 className="mb-2 text-lg font-semibold">Code</h3>
+      <h4 className="mb-2 text-lg font-semibold">Code</h4>
 
       <CodeBlock
         code={`#pragma config FWDTEN = OFF      // Disable Watchdog Timer
@@ -148,7 +148,7 @@ int main(int argc, char** argv) {
 }`}
       />
 
-      <h3 className="mb-2 text-lg font-semibold">Circuit Diagram</h3>
+      <h4 className="mb-2 text-lg font-semibold">Circuit Diagram</h4>
       <p className="mb-4">
         The schematic below shows three LEDs connected to pins 36, 37, and 38
         (through a 10kΩ pull-down resistor to ground) and a push button
@@ -162,7 +162,7 @@ int main(int argc, char** argv) {
         <img src={BoardAbove} alt="Breadboard Front" className="object-cover" />
       </div>
 
-      <h3 className="mb-2 text-lg font-semibold">Results</h3>
+      <h4 className="mb-2 text-lg font-semibold">Results</h4>
       <p className="mb-4">
         The traffic light cycles through red, yellow, and green states one at a
         time, with no overlap or “off” gap. The button interrupt can also move
@@ -170,7 +170,7 @@ int main(int argc, char** argv) {
         system.
       </p>
 
-      <h3 className="mb-2 text-lg font-semibold">Challenges Faced</h3>
+      <h4 className="mb-2 text-lg font-semibold">Challenges Faced</h4>
       <p>
         We encountered syntax errors (missing semicolons, wrong interrupt flags)
         and an incorrect state transition causing only two lights to toggle. By

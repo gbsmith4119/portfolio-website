@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 import { oneDark } from "react-syntax-highlighter/dist/esm/styles/prism";
-// A simple CodeBlock component that allows code copying
+
 function CodeBlock({ code }: { code: string }) {
   const [copied, setCopied] = useState(false);
 
@@ -13,199 +13,163 @@ function CodeBlock({ code }: { code: string }) {
           setCopied(true);
           setTimeout(() => setCopied(false), 2000);
         }}
-        className="absolute top-2 right-2 z-10 rounded bg-white/10 px-2 py-1 text-sm text-white hover:bg-white/20"
+        className="absolute top-2 right-2 z-10 rounded bg-white/10 px-2 py-1 text-sm  hover:bg-white/20"
       >
         {copied ? "Copied!" : "Copy"}
       </button>
-      <SyntaxHighlighter language="python" style={oneDark} showLineNumbers>
+      <SyntaxHighlighter language="matlab" style={oneDark} showLineNumbers>
         {code}
       </SyntaxHighlighter>
     </div>
   );
 }
 
-export default function LogicProject() {
+export default function MATLABRainDropSimulator() {
   return (
-    <section className="p-4">
-      <h3 className="mb-2 text-xl font-bold">Truth Table Generator</h3>
-      <p className="mb-4">
-        A Python-based tool that automates the creation of truth tables for
-        logical expressions, eliminating the exponential headache of manual
-        table generation.
+    <section className="p-6  rounded-lg shadow-lg">
+      <h3 >Raindrop Window Simulator</h3>
+      <p className="mb-6 text-gray-700">
+        A MATLAB-based simulation that models raindrops falling on a car windshield, combining and sliding based on size and adjacency, visualized in real-time.
       </p>
 
       {/* Problem Section */}
-      <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-2">
-        <div>
-          <h4 className="mb-1 text-lg font-semibold">Problem</h4>
-          <p>
-            Creating truth tables by hand becomes impractical as the number of
-            variables grows. With n variables, you need 2ⁿ rows—manageable for 2
-            variables (4 rows) but unfeasible for 10 variables (1024 rows).
+      <div className="mb-8">
+        <h4 className="text-xl font-semibold  mb-2">Problem</h4>
+        <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+          <p className="flex-1">
+            Simulating raindrop behavior on a surface like a windshield involves tracking random drops, their growth, merging, and sliding. Doing this manually or without visualization is tedious and impractical for understanding dynamic patterns.
           </p>
-        </div>
-        <div>
-          <CodeBlock
-            code={`// For 2 variables:
-p  q  p ∧ q
-T  T    T
-T  F    F
-F  T    F
-F  F    F`}
-          />
+          <div className="flex-1">
+            <CodeBlock
+              code={`% Manual representation of a small 3x3 window:
+window = [0 1 0;  % One drop at (2,1)
+          0 0 0;
+          0 0 0];
+% Becomes complex with more drops and interactions`}
+            />
+          </div>
         </div>
       </div>
 
       {/* Solution Section */}
-      <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-2">
-        <div>
-          <h4 className="mb-1 text-lg font-semibold">Solution</h4>
-          <p>
-            The generator uses Python to automate the creation of an
-            Excel-compatible CSV file. Users can either create a new truth table
-            or open an existing one. Logical expressions entered by the user are
-            processed, added as headers, and the resulting table is saved for
-            later use.
+      <div className="mb-8">
+        <h4 className="text-xl font-semibold  mb-2">Solution</h4>
+        <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+          <p className="flex-1">
+            This MATLAB tool creates a matrix-based window where raindrops are randomly added, merged with adjacent drops, and slide down when they exceed a size threshold. The simulation runs for a user-specified time, plotting updates dynamically.
           </p>
-        </div>
-        <div>
-          <CodeBlock
-            code={`from TruthTableObjects import TruthTable
-
-# Initialize with user's name
-TT = TruthTable(input('What is your name:\n> '))
-
-# Choose operation: Create new (C) or Open existing (O)
-file = input('Would you like to (C)reate, (O)pen, or (Q)uit?\n> ').upper()
-if file == 'C':
-    TT.create()
-elif file == 'O':
-    TT.openExisting()`}
-          />
+          <div className="flex-1">
+            <CodeBlock
+              code={`% Main simulation loop
+tTotal = input('How many seconds would you like to simulate? (Integer value)\\n> ');
+tNow = 0;
+while tNow < tTotal
+    window = addRandomDrop(window, w, h);
+    updatePlot(window, maxDrops);
+    % Check adjacency and sliding
+    for row = 1:h
+        for col = 1:w
+            window = isDropAdjacent(window, row, col);
+            window = isDropSliding(window, row, col, maxDrops);
+        end
+    end
+    updatePlot(window, maxDrops);
+    pause(0.1);
+    tNow = tNow + 1;
+end`}
+            />
+          </div>
         </div>
       </div>
 
       {/* Approach Section */}
-      <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-2">
-        <div>
-          <h4 className="mb-1 text-lg font-semibold">Approach</h4>
-          <ul className="list-disc pl-4">
-            <li>Initialize a TruthTable object</li>
-            <li>Generate a new truth table or open an existing truth table file</li>
-            <li>
-              Process user input to analyze new logical expressions using generated values then add these expressions and their values to the
-              table via a recursive function.
-            </li>
-            <li>Save the table as a CSV (.csv) file for easy access.</li>
+      <div className="mb-8">
+        <h4 className="text-xl font-semibold  mb-2">Approach</h4>
+        <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+          <ul className="flex-1 list-disc pl-5">
+            <li>Initialize an 8x10 matrix representing the windshield</li>
+            <li>Add random raindrops with a value of 1</li>
+            <li>Check adjacency to merge drops, increasing their size</li>
+            <li>Trigger sliding when drops exceed a size of 3, moving them downward</li>
+            <li>Visualize drops as circles (small) or triangles (sliding) in real-time</li>
           </ul>
-        </div>
-        <div>
-          <CodeBlock
-            code={`# Process commands for table modification
-cmd = input("New Statement (N), Get Values (G), Print Table (P), or Close (C):\n> ").upper()
-while cmd != 'C':
-    if cmd == 'N':
-        statement = input("Enter logical statement:\n> ")
-        try:
-            TT.statementAnalysis(statement)
-            TT.getHeaderValues(f"({statement})", True)
-        except:
-            print('Invalid input.')
-    elif cmd == 'G':
-        TT.getHeaderValues(input("Header name:\n> "), True)
-    elif cmd == 'P':
-        TT.tablePrint()
-    cmd = input("Command (N/G/P/C):\n> ").upper()`}
-          />
+          <div className="flex-1">
+            <CodeBlock
+              code={`function window = addRandomDrop(window, w, l)
+    colAdded = randi(w);       % Random column
+    rowAdded = randi(l);       % Random row
+    if window(rowAdded, colAdded) < 8
+        window(rowAdded, colAdded) = window(rowAdded, colAdded) + 1;
+    end
+    fprintf('\\nDrop Added:\\nValue = %0.0f\\nPosition = (%0.0f, %0.0f)\\n', ...
+        window(rowAdded, colAdded), colAdded, rowAdded)
+end`}
+            />
+          </div>
         </div>
       </div>
 
-      {/* Object Section */}
-      <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-2">
-        <div>
-          <h4 className="mb-1 text-lg font-semibold">Truth Table Object</h4>
-          <p>
-            The Truth Table Object is made up of 7 variables including the user's name, the file's name, the number of rows, the number of columns, a dictionaray 
-            which contains table data, a list which contains all of the current headers, and a list of potential inital headers. The most crutial variable is the 
-            table dictionary. This dictionary has a key for each header in the truth table. The value at this key is a list of strings that correspond to the value 
-            of True or False. On a call of the recursive function statementAnalysis(x), the user inputed string 'x' is broken up into 3 pieces: 'h1', 'op', and 'h2'. 'h1'
-            is the first variable in 'x' while 'h2' is either a new call statementAnalysis(h2) or the last variable in the call. Now that 'h1' and 'h2' have been found 
-            they are inputed as a key into the table dictionary to get the list of values. These values are compared with the operator 'op' in the function 
-            TFCompare(L1, L2, Operator) which returns a list of the compared values. With the new values and the new header 'h1' + 'op' + 'h2', the table is updated with 
-            the header as a key and the list as its value. At the end of the call, a list containing the current comparison values is returned. The result after the intial 
-            call is resolved will be an updated dictionary with all of the truth table keys and values.
+      {/* Key Function Section */}
+      <div className="mb-8">
+        <h4 className="text-xl font-semibold  mb-2">Key Function: Drop Merging</h4>
+        <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+          <p className="flex-1">
+            The `isDropAdjacent` function checks all eight surrounding positions of a drop. If adjacent drops are found, their sizes are combined into the current drop, with priority given to merging downward. This mimics real-world raindrop behavior on a vertical surface.
           </p>
-        </div>
-        <div>
-          <CodeBlock
-            code={`def statementAnalysis(self, x):
-      if not self.statementIsValid(x):
-          print('Invalid statement. Please try again.')
-          return
-      x = x.replace(' ', '')
-      if x[0] != '(':
-          x = '(' + x + ')'
-      
-      op = str()
-      h1 = str()
-      h1Values = list()
-      h2 = str()
-      h2Values = list()
-
-      if x[1] == '~':
-          op = x[3]
-          h1 = x[2]
-          h1Values = self.negateList(self.table[h1])
-          h1 = '~' + h1
-      elif x[1] in self.table:
-          op = x[2]
-          h1 = x[1]
-          h1Values = self.table[h1]
-
-      i = x.count('(', 1)
-      if i > 0:
-          h2 = x[x.index('(', 1):-1]
-          h2Values = self.statementAnalysis(h2)
-      else:
-          opIndex = x.index(op)
-          if x[opIndex + 1] == '~':
-              h2 = x[opIndex+2]
-              h2Values = self.negateList(self.table[h2])
-              h2 = '~' + h2
-          else:
-              h2 = x[opIndex+1]
-              h2Values = self.table[h2]
-
-      final = '(%s%s%s)' % (h1, op, h2)
-      finalValue = self.TFCompare(h1Values, h2Values, op)
-      self.table.update({final : finalValue})
-      self.table_check.append(final)
-      self.tablePrint(col=final)
-      return finalValue`}
-          />
+          <div className="flex-1">
+            <CodeBlock
+              code={`function window = isDropAdjacent(window, r, c)
+    temp = window(r, c);
+    below = false;
+    if window(r,c) > 0
+        if r - 1 > 0
+            if window(r-1, c) > 0
+                fprintf(['\\nDrop at (%0.0f, %0.0f) combined with ' ...
+                    '(%0.0f, %0.0f)\\n'], c, r, c, r-1)
+                temp = temp + window(r-1, c);
+                window(r-1, c) = 0;
+                below = true;
+            end
+        end
+        % Additional checks for other directions...
+        if below
+            window(r-1, c) = temp;
+        else
+            window(r,c) = temp;
+        end
+    end
+end`}
+            />
+          </div>
         </div>
       </div>
 
       {/* Results Section */}
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <div>
-          <h4 className="mb-1 text-lg font-semibold">Results</h4>
-          <p>
-            The Truth Table Generator successfully automates truth table
-            creation. It handles file operations, processes logical expressions,
-            and outputs a complete, user-friendly Excel file. This streamlines
-            what was once an arduous manual task.
+      <div>
+        <h4 className="text-xl font-semibold  mb-2">Results</h4>
+        <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+          <p className="flex-1">
+            The simulator effectively models raindrop dynamics, showing growth, merging, and sliding on a windshield. The real-time plot provides an intuitive visual, with blue circles for small drops and triangles for sliding ones, enhancing understanding of the process.
           </p>
-        </div>
-        <div>
-          <CodeBlock
-            code={`# Save and cleanup
-save = input("Save changes? (Y/n):\n> ").upper()
-if save == 'Y':
-    TT.save2file()
-    print('Changes Saved!')
-TT.clearTable()`}
-          />
+          <div className="flex-1">
+            <CodeBlock
+              code={`function updatePlot(window, maxDrops)
+    for row = h:-1:1
+        for col = w:-1:1
+            if window(row, col) > maxDrops
+                plot(col, row, 'bv', 'MarkerSize', window(row, col)+4, ...
+                'MarkerFaceColor', 'b')
+            elseif window(row, col) > 0
+                plot(col, row, 'bo', 'MarkerSize', window(row, col)+4, ...
+                'MarkerFaceColor', 'b')
+            else
+                plot(col, row, 'wo', 'MarkerSize', 12, 'MarkerFaceColor', 'w')
+            end
+        end
+    end
+end`}
+            />
+          </div>
         </div>
       </div>
     </section>
