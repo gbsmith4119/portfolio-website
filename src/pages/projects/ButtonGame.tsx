@@ -83,7 +83,10 @@ export default function LogicProject() {
         <div>
           <h4 className="mb-1 text-lg font-semibold">Timer Register Subcircuit</h4>
           <p>
-            This subcircuit is a MOD-30 synchronous counter  
+            This subcircuit is a MOD-30 synchronous count register. The AND gates above the 
+            flip flops control the synchronous count logic. The AND gate to the left of the 
+            flip flops controls the enable logic and the AND gate on the right side controls 
+            the win condition logic.
           </p>
         </div>
         <div>
