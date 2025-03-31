@@ -44,24 +44,23 @@ export default function Home() {
           <p className="text-lg max-w-2xl">
             Hi, I'm Grayson Smith, a passionate Computer Engineering student at Anderson University with a love for embedded systems and product design.
             I enjoy solving complex problems, learning new skills, and building projects that make a difference in people's lives.
-            <br /></p>
+            <br /><br /></p>
           <h2 className="text-4xl font-bold mb-4">My Journey</h2>
-            <p className="text-lg max-w-2xl">
+          <p className="text-lg max-w-2xl">
             I first fell in love with computers in high school and started teaching myself Python. After being inspired by YouTube
             creators like Mark Rober and JLaservideo, I bought an Arduino Kit and started attempting to make my own projects. I had many 
-            failed attempts at first but I learned something new each time. I got accepted into Anderson University as a Computer Engineering 
-            student and immediatly knew that this degree was what God had planned for me. Every class I take teaches me something new which then 
+            failed attempts at first, but I learned something new each time. I got accepted into Anderson University as a Computer Engineering 
+            student and immediately knew that this degree was what God had planned for me. Every class I take teaches me something new which then 
             gives me a new idea for a project. Since coming to Anderson, I have completed many projects and labs both for class and just for fun.
-            <br /></p>
+            <br /><br /></p>
           <h2 className="text-4xl font-bold mb-4">My Projects</h2>
-            <p className="text-lg max-w-2xl">
+          <p className="text-lg max-w-2xl">
             Of the many projects I have completed my top 3 have been the <Link to="/projects/truth-tables" className="text-accent font-bold">Truth Table Generator</Link> project, 
-            the <Link to="/projects/truth-tables" className="text-accent font-bold">Button Game</Link> project, and the 
-            <Link to="/projects/truth-tables" className="text-accent font-bold">Solidworks Display Stand</Link> project. These projects and many more can be found doccumented on 
+            the <Link to="/projects/truth-tables" className="text-accent font-bold">Button Game</Link> project, and the
+             <Link to="/projects/truth-tables" className="text-accent font-bold">Solidworks Display Stand</Link> project. These projects and many more can be found doccumented on 
             the Project page.</p>
         </div>
         <div className=" flex flex-row">
-
           <div className="flex flex-row md:flex-col ml-10 gap-10">
             <button>
               <Link to="/projects">See my Projects</Link>
