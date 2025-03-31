@@ -14,10 +14,10 @@ export default function Join() {
             Contact Me
           </h1>
           <p className="mt-2 text-sm text-gray-600">
-            If you have any questions or would like to discuss a project, feel free to reach out!
+            If you have any questions or would like to discuss a project, I would love to hear from you!
           </p>
-          Email: <span className="rounded-sm bg-medium/80 px-1">gsmith@gmail.com</span><br />
-          Phone: <span className="rounded-sm bg-medium/80 px-1">(123) 456-7890</span><br />
+          Email: <span className="rounded-sm bg-medium/80 px-1">gbsmith4119@gmail.com</span><br />
+          Phone: <span className="rounded-sm bg-medium/80 px-1">(864)-714-9229</span><br />
         </div >
         <div className="h-10" />
         <div className="flex items-center justify-center w-full max-w-4xl mx-auto py-10">
