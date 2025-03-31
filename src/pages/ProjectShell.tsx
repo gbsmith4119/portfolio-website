@@ -12,17 +12,18 @@ const ProjectDetail = () => {
 
   return (
     <Suspense fallback={<div>Loading...</div>}>
-      <Link to="/projects">← Back to projects</Link>
-      <Component />
+
+      <div className="mx-auto mt-20 mb-10 px-6 md:px-20">
+        <Link to="/projects">← Back to projects</Link>
+        <Component />
+      </div>
     </Suspense>
   );
 };
 
 const ProjectShell = () => (
   <>
-    <div className="mx-auto mt-20 mb-10 max-w-6xl px-6 md:px-20">
-      <Outlet /> {/* Will render either <Projects /> or <ProjectDetail /> */}
-    </div>
+    <Outlet /> {/* Will render either <Projects /> or <ProjectDetail /> */}
   </>
 );
 

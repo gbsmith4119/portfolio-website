@@ -1,12 +1,12 @@
-import Mountain from "@/assets/images/Mountain.jpg";
 import { Link } from "react-router-dom";
 import { projectList } from "./projectList";
 import { motion } from "framer-motion";
 
+
 const containerVariants = {
   animate: {
     transition: {
-      staggerChildren: 0.15, // delay between items
+      staggerChildren: 0.15,
     },
   },
 };
@@ -18,43 +18,47 @@ const itemVariants = {
 
 export default function Projects() {
   return (
-    <div className="bg-sand min-h-screen py-10">
-      <div className="max-w-8xl mx-auto px-5">
-        <h1 className="text-richblack mb-4 text-4xl font-bold md:text-6xl">
-          My Projects
-        </h1>
-        <p className="text-chao mb-8 text-lg">
-          A collection of projects that blend creativity and functionality.
-        </p>
-      </div>
-      <motion.div
-        className="max-w-8xl mx-auto grid grid-cols-1 gap-6 px-5 sm:grid-cols-2 md:grid-cols-3"
-        initial="initial"
-        animate="animate"
-        variants={containerVariants}
-      >
-        {projectList.map((project) => (
-          <motion.div key={project.name} variants={itemVariants}>
-            <Link to={project.path}>
-              <h3 className="h-10 text-lg font-bold">{project.name}</h3>
+    <div className="min-h-full flex flex-col">
 
-              <div className="group relative block h-64 transform overflow-hidden border border-gray-300 shadow-sm transition duration-300 hover:scale-105 hover:shadow-lg">
-                <img
-                  src={Mountain}
-                  alt={project.name}
-                  className="absolute inset-0 h-full w-full object-cover transition-opacity duration-300 group-hover:opacity-80"
-                />
-                <div className="relative z-10 flex h-full items-center justify-center bg-white/40"></div>
-                {/* Line + Read more -> */}
-              </div>
-              <div className="bg-richblack mt-1 min-h-[2px] w-full" />
-              <p className="text-richblack mt-2 text-sm">
-                {project.description}
-              </p>
-            </Link>
+      {/* Subheader component to display the title */}
+      <h2 className="text-center mt-5">My Projects</h2>
+
+      {/* Scrollable Projects Container */}
+      <div className=" flex-1 overflow-y-auto bg-light  max-w-7xl self-center">
+        <div>
+          <motion.div
+            className="grid grid-cols-1 gap-10 sm:grid-cols-2 md:grid-cols-3 px-10 sm:px-20 py-10"
+            initial="initial"
+            animate="animate"
+            variants={containerVariants}
+          >
+            {projectList.map((project) => (
+              <motion.div
+                key={project.name}
+                variants={itemVariants}
+                className="flex flex-col justify-between bg-white shadow border border-black rounded-lg p-4 transition hover:shadow-lg hover:border-accent"
+              >
+                <Link to={project.path} className="flex flex-col h-full">
+                  <h3 className="text-lg font-bold mb-2 text-black">
+                    {project.name}
+                  </h3>
+                  <div className="relative h-40 w-full overflow-hidden rounded shadow-sm group">
+                    <img
+                      src={project.image}
+                      alt={project.name}
+                      className="h-full w-full object-cover transition duration-300 group-hover:opacity-80"
+                    />
+                  </div>
+                  <div className="bg-primary mt-2 min-h-[2px] w-full" />
+                  <p className="mt-2 text-sm flex-1 text-gray-800">
+                    {project.description}
+                  </p>
+                </Link>
+              </motion.div>
+            ))}
           </motion.div>
-        ))}
-      </motion.div>
+        </div>
+      </div>
     </div>
   );
 }

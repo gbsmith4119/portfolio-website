@@ -6,29 +6,35 @@ interface ProjectInfo {
   description: string;
 }
 
+
+import TruthTableImg from "@/assets/images/TruthTable.png"; // Make sure to replace with the actual path to your image
+import SolidworksProjectsImg from "@/assets/images/Solidworks.png"; // Replace with the actual path to your image
+import TrafficlightProjectImg from "@/assets/images/Board.jpg"; // Replace with the actual path to your image
+
+
 export const projectList: ProjectInfo[] = [
   {
-    name: "Logic Project",
-    path: "logic",
-    image: "@/assets/images/Mountain2.jpg",
+    name: "Truth Table Generator",
+    path: "truth-table",
+    image: TruthTableImg,
     component: "LogicProject",
     description:
       "A Python-based tool that automates the creation of truth tables for logical expressions, eliminating the exponential headache of manual table generation.",
   },
   {
-    name: "Solidwork Projects",
+    name: "Solidworks Projects",
     path: "solidworks",
-    image: "@/assets/images/Mountain.jpg",
+    image: SolidworksProjectsImg,
     component: "SolidworksProjects",
     description:
       "A collection of SolidWorks projects showcasing design and engineering skills.",
   },
   {
-    name: "Trafficlight Project",
+    name: "Trafficlight Simulation",
     path: "stoplight",
-    image: "@/assets/images/Mountain2.jpg",
+    image: TrafficlightProjectImg,
     component: "TrafficlightProject",
     description:
-      "A Python-based project that simulates a traffic light system, demonstrating control flow and state management.",
+      "A C-based project that simulates a traffic light system, demonstrating embedded systems design and implementation.",
   },
 ];
