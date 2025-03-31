@@ -50,7 +50,7 @@
 
 @layer base {
   body {
-    @apply text-primary bg-light;
+    @apply  bg-light;
     font-family: "JetBrainsMono", monospace;
   }
 
