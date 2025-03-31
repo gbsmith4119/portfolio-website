@@ -2,16 +2,17 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 import { useMotionTemplate, useMotionValue, motion } from "framer-motion";
-
 import { ChevronDown } from "lucide-react";
 
+//////////////////////
+/// Input Component
+//////////////////////
 const Input = React.forwardRef<
   HTMLInputElement,
   React.InputHTMLAttributes<HTMLInputElement>
 >(({ className, type, ...props }, ref) => {
-  const radius = 100; // change this to increase the rdaius of the hover effect
+  const radius = 100; // increase this to enlarge the hover effect
   const [visible, setVisible] = React.useState(false);
-
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
 
@@ -25,7 +26,6 @@ const Input = React.forwardRef<
     clientY: number;
   }) {
     const { left, top } = currentTarget.getBoundingClientRect();
-
     mouseX.set(clientX - left);
     mouseY.set(clientY - top);
   }
@@ -33,12 +33,12 @@ const Input = React.forwardRef<
     <motion.div
       style={{
         background: useMotionTemplate`
-        radial-gradient(
-          ${visible ? radius + "px" : "0px"} circle at ${mouseX}px ${mouseY}px,
-          var(--blue-500),
-          transparent 80%
-        )
-      `,
+          radial-gradient(
+            ${visible ? radius + "px" : "0px"} circle at ${mouseX}px ${mouseY}px,
+            var(--primary),
+            transparent 80%
+          )
+        `,
       }}
       onMouseMove={handleMouseMove}
       onMouseEnter={() => setVisible(true)}
@@ -48,8 +48,8 @@ const Input = React.forwardRef<
       <input
         type={type}
         className={cn(
-          `shadow-input dark:placeholder-text-neutral-600 flex h-10 w-full rounded-md border-none bg-gray-50 px-3 py-2 text-sm text-black transition duration-400 group-hover/input:shadow-none file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-neutral-400 focus-visible:ring-[2px] focus-visible:ring-neutral-400 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 dark:bg-zinc-800 dark:text-white dark:shadow-[0px_0px_1px_1px_var(--neutral-700)] dark:focus-visible:ring-neutral-600`,
-          className,
+          `shadow-input flex h-10 w-full rounded-md border-none bg-medium/15 px-3 py-2 text-sm text-black transition duration-400 group-hover/input:shadow-none file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-dark/30 focus-visible:ring-[2px] focus-visible:ring-accent focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50`,
+          className
         )}
         ref={ref}
         {...props}
@@ -57,7 +57,11 @@ const Input = React.forwardRef<
     </motion.div>
   );
 });
+Input.displayName = "Input";
 
+//////////////////////
+/// Dropdown Component
+//////////////////////
 export interface DropdownProps {
   options: string[];
   name: string;
@@ -97,7 +101,7 @@ const Dropdown = React.forwardRef<HTMLDivElement, DropdownProps>(
 
     return (
       <div className="relative w-full" ref={ref}>
-        {/* Hidden input to ensure form submission */}
+        {/* Hidden input for form submission */}
         <input type="hidden" name={name} value={selected} />
 
         <motion.div
@@ -105,7 +109,7 @@ const Dropdown = React.forwardRef<HTMLDivElement, DropdownProps>(
             background: useMotionTemplate`
               radial-gradient(
                 ${visible ? radius + "px" : "0px"} circle at ${mouseX}px ${mouseY}px,
-                var(--blue-500),
+                var(--primary),
                 transparent 80%
               )
             `,
@@ -117,10 +121,10 @@ const Dropdown = React.forwardRef<HTMLDivElement, DropdownProps>(
           onClick={() => setOpen((prev) => !prev)}
         >
           <div
-            className={`shadow-input flex h-10 w-full cursor-pointer items-center justify-between rounded-md bg-gray-50 px-3 py-2 text-sm text-black transition duration-300 select-none focus:ring-2 focus:ring-neutral-400 focus:outline-none dark:bg-zinc-800 dark:text-white dark:shadow-[0px_0px_1px_1px_var(--neutral-700)] dark:focus:ring-neutral-600`}
+            className="shadow-input flex h-10 w-full cursor-pointer items-center justify-between rounded-md bg-light px-3 py-2 text-sm text-black transition duration-300 select-none focus:ring-2 focus:ring-accent focus:outline-none"
           >
             {selected}
-            <ChevronDown className="h-4 w-4 text-neutral-500 transition-transform duration-200 dark:text-neutral-400" />
+            <ChevronDown className="h-4 w-4 text-medium transition-transform duration-200" />
           </div>
         </motion.div>
 
@@ -129,13 +133,13 @@ const Dropdown = React.forwardRef<HTMLDivElement, DropdownProps>(
             initial={{ opacity: 0, y: -5 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -5 }}
-            className="absolute left-0 z-50 mt-1 w-full overflow-hidden rounded-md border border-neutral-200 bg-white shadow-lg dark:border-neutral-700 dark:bg-zinc-900"
+            className="absolute left-0 z-50 mt-1 w-full overflow-hidden rounded-md border border-medium bg-light shadow-lg"
           >
             {options.map((option, index) => (
               <li
                 key={index}
                 onClick={() => handleSelect(option)}
-                className="cursor-pointer px-4 py-2 text-sm text-neutral-700 transition duration-200 hover:bg-neutral-100 dark:text-neutral-300 dark:hover:bg-neutral-800"
+                className="cursor-pointer px-4 py-2 text-sm text-dark transition duration-200 hover:bg-medium/10"
               >
                 {option}
               </li>
@@ -144,9 +148,13 @@ const Dropdown = React.forwardRef<HTMLDivElement, DropdownProps>(
         )}
       </div>
     );
-  },
+  }
 );
+Dropdown.displayName = "Dropdown";
 
+//////////////////////
+/// Popover Component
+//////////////////////
 export interface PopoverProps {
   options: string[];
   name: string;
@@ -159,7 +167,7 @@ const Popover = React.forwardRef<HTMLDivElement, PopoverProps>(
   ({ options, name, multiple = false, defaultValue = [], onSelect }, ref) => {
     const isMultiple = multiple;
     const [selected, setSelected] = React.useState<string[]>(
-      Array.isArray(defaultValue) ? defaultValue : [defaultValue],
+      Array.isArray(defaultValue) ? defaultValue : [defaultValue]
     );
 
     function handleSelect(option: string) {
@@ -167,10 +175,10 @@ const Popover = React.forwardRef<HTMLDivElement, PopoverProps>(
 
       if (isMultiple) {
         newSelection = selected.includes(option)
-          ? selected.filter((item) => item !== option) // Deselect if already selected
-          : [...selected, option]; // Add new selection
+          ? selected.filter((item) => item !== option)
+          : [...selected, option];
       } else {
-        newSelection = [option]; // Single selection mode
+        newSelection = [option];
       }
 
       setSelected(newSelection);
@@ -179,7 +187,7 @@ const Popover = React.forwardRef<HTMLDivElement, PopoverProps>(
 
     return (
       <div className="w-full" ref={ref}>
-        {/* Hidden Inputs for Form Submission */}
+        {/* Hidden inputs for form submission */}
         {selected.map((value, index) => (
           <input key={index} type="hidden" name={name} value={value} />
         ))}
@@ -187,17 +195,15 @@ const Popover = React.forwardRef<HTMLDivElement, PopoverProps>(
         <div className="flex flex-wrap gap-4">
           {options.map((option, index) => {
             const isSelected = selected.includes(option);
-
             return (
               <motion.div
                 key={index}
                 onClick={() => handleSelect(option)}
                 whileHover={{ scale: 1.05 }}
-                className={`cursor-pointer rounded-md border p-2 text-center transition-all ${
-                  isSelected
-                    ? "border-purple bg-purple text-white shadow-md"
-                    : "border-neutral-300 bg-gray-100 text-black dark:border-neutral-600 dark:bg-zinc-800 dark:text-white"
-                }`}
+                className={`cursor-pointer rounded-md border p-2 text-center transition-all ${isSelected
+                  ? "border-accent bg-accent text-light shadow-md"
+                  : "border-medium bg-light text-black"
+                  }`}
               >
                 {option}
               </motion.div>
@@ -206,8 +212,13 @@ const Popover = React.forwardRef<HTMLDivElement, PopoverProps>(
         </div>
       </div>
     );
-  },
+  }
 );
+Popover.displayName = "Popover";
+
+//////////////////////
+/// Textarea Component
+//////////////////////
 const Textarea = React.forwardRef<
   HTMLTextAreaElement,
   React.TextareaHTMLAttributes<HTMLTextAreaElement>
@@ -216,20 +227,13 @@ const Textarea = React.forwardRef<
     <textarea
       ref={ref}
       className={cn(
-        `shadow-input dark:placeholder-text-neutral-600 flex w-full rounded-md border-none bg-gray-50 px-3 py-2 text-sm text-black transition duration-400 placeholder:text-neutral-400 focus-visible:ring-[2px] focus-visible:ring-neutral-400 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 dark:bg-zinc-800 dark:text-white dark:shadow-[0px_0px_1px_1px_var(--neutral-700)] dark:focus-visible:ring-neutral-600`,
-        className,
+        `shadow-input flex w-full rounded-md border-none bg-medium/15 px-3 py-2 text-sm text-black transition duration-400 placeholder:text-dark/30 focus-visible:ring-[2px] focus-visible:ring-accent focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50`,
+        className
       )}
       {...props}
     />
   );
 });
-
 Textarea.displayName = "Textarea";
-
-Popover.displayName = "Popover";
-
-Dropdown.displayName = "Dropdown";
-
-Input.displayName = "Input";
 
 export { Input, Dropdown, Popover, Textarea };

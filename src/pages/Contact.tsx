@@ -8,9 +8,22 @@ import { useState } from "react";
 export default function Join() {
   return (
     <>
-      <div className="item-center flex flex-col py-30">
-        <ContactForm />
-      </div>
+      <section className="item-center flex md:flex-row flex-col h-screen ">
+        < div className="md:pt-30 bg-gray-200 px-10 py-5" >
+          <h1 className="text-2xl font-bold">
+            Contact Me
+          </h1>
+          <p className="mt-2 text-sm text-gray-600">
+            If you have any questions or would like to discuss a project, feel free to reach out!
+          </p>
+          Email: <span className="rounded-sm bg-medium/80 px-1">gsmith@gmail.com</span><br />
+          Phone: <span className="rounded-sm bg-medium/80 px-1">(123) 456-7890</span><br />
+        </div >
+        <div className="h-10" />
+        <div className="flex items-center justify-center w-full max-w-4xl mx-auto py-10">
+          <ContactForm />
+        </div>
+      </section >
     </>
   );
 }
@@ -18,45 +31,25 @@ export default function Join() {
 const ContactForm: React.FC = () => {
   const [formSubmitted, setFormSubmitted] = useState(false);
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const form = e.currentTarget;
-    const formData = new FormData(form);
-
-    try {
-      const response = await fetch("/", {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams(formData as never).toString(),
-      });
-
-      if (response.ok) {
-        setFormSubmitted(true);
-        form.reset();
-      } else {
-        console.error("Failed to submit form");
-      }
-    } catch (error) {
-      console.error("Error:", error);
-    }
+  const handleSubmit = async () => {
+    console.log("Form submitted");
+    setFormSubmitted(true); // Set the formSubmitted state to true
   };
 
   return (
-    <div className="shadow-input mx-auto w-full max-w-md rounded-none bg-white p-4 md:rounded-2xl md:p-8 dark:bg-black">
-      <h2 className="text-xl font-bold text-neutral-800 dark:text-neutral-200">
-        Get in touch
-      </h2>
-      <p className="mt-2 max-w-sm text-sm text-neutral-600 dark:text-neutral-300">
-        I'm always excited to connect with new people! Whether you're interested
-        in collaborating on a project, have a question, or just want to say hi,
-        feel free to reach out. I'll get back to you as soon as I can.
-      </p>
+    <div className="shadow-input rounded-none h-fit bg-white p-4 md:rounded-2xl md:p-8 text-black">
       {formSubmitted && (
         <div className="mt-4 rounded-md bg-green-100 p-4 text-green-800">
           Form submitted successfully! 🎉
         </div>
       )}
-      <form className="my-8" onSubmit={handleSubmit}>
+      <form
+        name="signup"
+        method="POST"
+        data-netlify="true"
+        data-netlify-honeypot="bot-field"
+        className="my-8" onSubmit={handleSubmit}>
+        <input type="hidden" name="form-name" value="signup" />
         <div className="mb-4 flex flex-col space-y-2 md:flex-row md:space-y-0 md:space-x-2">
           <LabelInputContainer>
             <Label htmlFor="firstname">First name</Label>
@@ -76,7 +69,7 @@ const ContactForm: React.FC = () => {
           <Textarea id="message" placeholder="Your message here..." rows={4} />
         </LabelInputContainer>
         <button
-          className="group/btn relative block h-10 w-full rounded-md bg-gradient-to-br from-black to-neutral-600 font-medium text-white shadow-[0px_1px_0px_0px_#ffffff40_inset,0px_-1px_0px_0px_#ffffff40_inset] dark:bg-zinc-800 dark:from-zinc-900 dark:to-zinc-900 dark:shadow-[0px_1px_0px_0px_var(--zinc-800)_inset,0px_-1px_0px_0px_var(--zinc-800)_inset]"
+          className="group/btn relative block h-10 w-full rounded-md bg-gradient-to-br from-black to-neutral-600 font-medium text-white shadow-[0px_1px_0px_0px_#ffffff40_inset,0px_-1px_0px_0px_#ffffff40_inset] "
           type="submit"
         >
           Connect &rarr;
