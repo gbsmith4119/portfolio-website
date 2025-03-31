@@ -10,7 +10,9 @@ interface ProjectInfo {
 import TruthTableImg from "@/assets/images/TruthTable.png"; // Make sure to replace with the actual path to your image
 import SolidworksProjectsImg from "@/assets/images/Solidworks.png"; // Replace with the actual path to your image
 import TrafficlightProjectImg from "@/assets/images/Board.jpg"; // Replace with the actual path to your image
-
+import ButtonGameImg from "@/assets/images/ButtonGameCircuit.png"
+import RaindropSimulatorImg from "@/assets/images/MATLABsim.png"
+import MusicBoxImg from "@/assets/images/MusicBox.png"
 
 export const projectList: ProjectInfo[] = [
   {
@@ -36,5 +38,29 @@ export const projectList: ProjectInfo[] = [
     component: "TrafficlightProject",
     description:
       "A C-based project that simulates a traffic light system, demonstrating embedded systems design and implementation.",
+  },
+    {
+    name: "Button Mashing Game",
+    path: "button-game",
+    image: ButtonGameImg,
+    component: "ButtonGame",
+    description:
+      "A Logism circuit design for a button mashing game where a user competes to press their button more times than the other user.",
+  },
+  {
+    name: "Arduino Music Box",
+    path: "music-box",
+    image: MusicBoxImg,
+    component: "ArduinoMusicBox",
+    description:
+      "An Arduino based music box that uses a PWM signal to drive speakers that play audio from an SD card.",
+  },
+  {
+    name: "MATLAB Raindrop Simulator",
+    path: "raindrop",
+    image: RaindropSimulatorImg,
+    component: "MATLABRaindropSimulator",
+    description:
+      "A MATLAB project that simulates raindrops falling on a car windshield.",
   },
 ];
