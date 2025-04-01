@@ -27,31 +27,26 @@ function CodeBlock({ code }: { code: string }) {
 export default function LogicProject() {
   return (
     <section className="p-4">
-      <h3 className="mb-2 text-xl font-bold">Truth Table Generator</h3>
+      <h3 className="mb-2 text-xl font-bold">Arduino Music Box</h3>
       <p className="mb-4">
-        A Python-based tool that automates the creation of truth tables for
-        logical expressions, eliminating the exponential headache of manual
-        table generation.
+        An Arduino based music box that uses a PWM signal to drive speakers that play audio 
+        from an SD card.
       </p>
 
       {/* Problem Section */}
       <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-2">
         <div>
-          <h4 className="mb-1 text-lg font-semibold">Problem</h4>
+          <h4 className="mb-1 text-lg font-semibold">Inspiration</h4>
           <p>
-            Creating truth tables by hand becomes impractical as the number of
-            variables grows. With n variables, you need 2ⁿ rows—manageable for 2
-            variables (4 rows) but unfeasible for 10 variables (1024 rows).
+            While christmas shopping for my girlfriend I found a music box which played a song 
+            from La La Land, one of her favorite movies. It seemed like the perfect gift until I 
+            realized the specific song it played was her least favorite from the movie. I continued 
+            shopping around but never found one with her favorite song from La La Land.
           </p>
         </div>
         <div>
           <CodeBlock
-            code={`// For 2 variables:
-p  q  p ∧ q
-T  T    T
-T  F    F
-F  T    F
-F  F    F`}
+            code={``}
           />
         </div>
       </div>
@@ -61,26 +56,18 @@ F  F    F`}
         <div>
           <h4 className="mb-1 text-lg font-semibold">Solution</h4>
           <p>
-            The generator uses Python to automate the creation of an
-            Excel-compatible CSV file. Users can either create a new truth table
-            or open an existing one. Logical expressions entered by the user are
-            processed, added as headers, and the resulting table is saved for
-            later use.
+            Taking matters into my own hands I decided to create a digital music box 
+            that could be loaded with all of her favorite songs. I integrated an Arduino 
+            Uno R3, speakers, and an SD card module to read songs from an SD card and translate 
+            them to a PWM signal. I designed a case for the components in solidworks and used 
+            my 3D printer to bring the designs to life. The last thing it needed was a fresh coat
+            of paint which I knew she would love to paint herself. I gifted her the music box as well as 
+            some acrylic paint and we completed the project together.
           </p>
         </div>
         <div>
           <CodeBlock
-            code={`from TruthTableObjects import TruthTable
-
-# Initialize with user's name
-TT = TruthTable(input('What is your name:\n> '))
-
-# Choose operation: Create new (C) or Open existing (O)
-file = input('Would you like to (C)reate, (O)pen, or (Q)uit?\n> ').upper()
-if file == 'C':
-    TT.create()
-elif file == 'O':
-    TT.openExisting()`}
+            code={``}
           />
         </div>
       </div>
@@ -88,34 +75,112 @@ elif file == 'O':
       {/* Approach Section */}
       <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-2">
         <div>
-          <h4 className="mb-1 text-lg font-semibold">Approach</h4>
-          <ul className="list-disc pl-4">
-            <li>Initialize a TruthTable object</li>
-            <li>Generate a new truth table or open an existing truth table file</li>
-            <li>
-              Process user input to analyze new logical expressions using generated values then add these expressions and their values to the
-              table via a recursive function.
-            </li>
-            <li>Save the table as a CSV (.csv) file for easy access.</li>
-          </ul>
+          <h4 className="mb-1 text-lg font-semibold">Arduino Code</h4>
+          <p>
+            The code uses the TMRpcm and SPI libraries to assist with PWM signal generation and SD card 
+            communication. After setting up all values, the main loop sets the speaker pin low if no audio is playing.
+            Upon a button press an interrupt it triggered which prompts the TMRpcm object 'sound' to play the next song 
+            on the SD card.
+          </p>
         </div>
         <div>
           <CodeBlock
-            code={`# Process commands for table modification
-cmd = input("New Statement (N), Get Values (G), Print Table (P), or Close (C):\n> ").upper()
-while cmd != 'C':
-    if cmd == 'N':
-        statement = input("Enter logical statement:\n> ")
-        try:
-            TT.statementAnalysis(statement)
-            TT.getHeaderValues(f"({statement})", True)
-        except:
-            print('Invalid input.')
-    elif cmd == 'G':
-        TT.getHeaderValues(input("Header name:\n> "), True)
-    elif cmd == 'P':
-        TT.tablePrint()
-    cmd = input("Command (N/G/P/C):\n> ").upper()`}
+            code={`#include <TMRpcm.h>
+#include <SPI.h>
+
+#define SD_ChipSelectPin 4
+#define button 2
+
+TMRpcm sound;                     // TMRpcm object
+
+int curr_song = 5;
+int debounce = 500;
+long last_updated = 0;
+long curr_time;
+
+void button_ISR() {
+  
+  curr_time = millis();
+
+  if ((curr_time - last_updated) > debounce)
+  {
+    sound.stopPlayback();
+
+    curr_song += -1;
+    switch (curr_song)
+    {
+      case 0:
+        curr_song = 4;
+        sound.play("04.wav");
+        break;
+
+      case 1:
+        sound.play("01.wav");
+        break;
+      
+      case 2:
+        sound.play("02.wav");
+        break;
+      
+      case 3:
+        sound.play("03.wav");
+        break;
+      
+      case 4:
+        sound.play("04.wav");
+        break;
+    }
+
+    Serial.println("Playing Song");
+    Serial.println(curr_song);
+  }
+
+  last_updated = curr_time;
+}
+
+
+void setup() {
+  // Setup Interupt ======================================
+  pinMode(button, INPUT_PULLUP);
+  attachInterrupt(0, button_ISR, FALLING);
+  // -----------------------------------------------------  
+
+  // Serial Communication ================================
+  Serial.begin(9600);
+  Serial.print("Powered On!!");
+  // -----------------------------------------------------
+
+  // SD Card Reader Setup ================================
+  pinMode(SD_ChipSelectPin, OUTPUT);
+  Serial.print("Initializing SD Card Reader...");
+  if (!SD.begin(SD_ChipSelectPin)) 
+  {
+    Serial.println("Initialization Failed! :(");
+    return;
+  }
+  else
+  {
+    Serial.println("Successfully Initialized!!");
+  }
+  // -----------------------------------------------------
+
+  // Sound Setup =========================================
+  pinMode(9, OUTPUT);
+  sound.speakerPin = 9;
+
+  sound.quality(1);               // 0 or 1   -- 1 = 2x oversampling
+  sound.setVolume(5);             // 0 to 7 for volume level
+  // -----------------------------------------------------
+}
+
+void loop() {
+  
+  delay(5);
+  if(!sound.isPlaying())
+  {
+    digitalWrite(sound.speakerPin, LOW);
+  }
+}`}
           />
         </div>
       </div>
@@ -123,88 +188,14 @@ while cmd != 'C':
       {/* Object Section */}
       <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-2">
         <div>
-          <h4 className="mb-1 text-lg font-semibold">Truth Table Object</h4>
+          <h4 className="mb-1 text-lg font-semibold">Demonstration</h4>
           <p>
-            The Truth Table Object is made up of 7 variables including the user's name, the file's name, the number of rows, the number of columns, a dictionaray 
-            which contains table data, a list which contains all of the current headers, and a list of potential inital headers. The most crutial variable is the 
-            table dictionary. This dictionary has a key for each header in the truth table. The value at this key is a list of strings that correspond to the value 
-            of True or False. On a call of the recursive function statementAnalysis(x), the user inputed string 'x' is broken up into 3 pieces: 'h1', 'op', and 'h2'. 'h1'
-            is the first variable in 'x' while 'h2' is either a new call statementAnalysis(h2) or the last variable in the call. Now that 'h1' and 'h2' have been found 
-            they are inputed as a key into the table dictionary to get the list of values. These values are compared with the operator 'op' in the function 
-            TFCompare(L1, L2, Operator) which returns a list of the compared values. With the new values and the new header 'h1' + 'op' + 'h2', the table is updated with 
-            the header as a key and the list as its value. At the end of the call, a list containing the current comparison values is returned. The result after the intial 
-            call is resolved will be an updated dictionary with all of the truth table keys and values.
+            
           </p>
         </div>
         <div>
           <CodeBlock
-            code={`def statementAnalysis(self, x):
-      if not self.statementIsValid(x):
-          print('Invalid statement. Please try again.')
-          return
-      x = x.replace(' ', '')
-      if x[0] != '(':
-          x = '(' + x + ')'
-      
-      op = str()
-      h1 = str()
-      h1Values = list()
-      h2 = str()
-      h2Values = list()
-
-      if x[1] == '~':
-          op = x[3]
-          h1 = x[2]
-          h1Values = self.negateList(self.table[h1])
-          h1 = '~' + h1
-      elif x[1] in self.table:
-          op = x[2]
-          h1 = x[1]
-          h1Values = self.table[h1]
-
-      i = x.count('(', 1)
-      if i > 0:
-          h2 = x[x.index('(', 1):-1]
-          h2Values = self.statementAnalysis(h2)
-      else:
-          opIndex = x.index(op)
-          if x[opIndex + 1] == '~':
-              h2 = x[opIndex+2]
-              h2Values = self.negateList(self.table[h2])
-              h2 = '~' + h2
-          else:
-              h2 = x[opIndex+1]
-              h2Values = self.table[h2]
-
-      final = '(%s%s%s)' % (h1, op, h2)
-      finalValue = self.TFCompare(h1Values, h2Values, op)
-      self.table.update({final : finalValue})
-      self.table_check.append(final)
-      self.tablePrint(col=final)
-      return finalValue`}
-          />
-        </div>
-      </div>
-
-      {/* Results Section */}
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <div>
-          <h4 className="mb-1 text-lg font-semibold">Results</h4>
-          <p>
-            The Truth Table Generator successfully automates truth table
-            creation. It handles file operations, processes logical expressions,
-            and outputs a complete, user-friendly Excel file. This streamlines
-            what was once an arduous manual task.
-          </p>
-        </div>
-        <div>
-          <CodeBlock
-            code={`# Save and cleanup
-save = input("Save changes? (Y/n):\n> ").upper()
-if save == 'Y':
-    TT.save2file()
-    print('Changes Saved!')
-TT.clearTable()`}
+            code={``}
           />
         </div>
       </div>
