@@ -27,7 +27,6 @@ export default function Join() {
   );
 }
 
-/*
 const ContactForm: React.FC = () => {
   const [formSubmitted, setFormSubmitted] = useState(false);
 
@@ -79,7 +78,7 @@ const ContactForm: React.FC = () => {
     </div>
   );
 };
-*/
+
 const BottomGradient = () => {
   return (
     <>
