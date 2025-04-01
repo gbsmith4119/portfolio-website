@@ -101,7 +101,9 @@ export default function LogicProject() {
         <div>
           <h4 className="mb-1 text-lg font-semibold">User Interface Subcircuit</h4>
           <p>
-            The user interface subcircuit 
+            The user interface subcircuit consists of 8 Seven Segment Displays which show each player’s score as 
+            well as the time remaining. One button input in the center starts the game. Then the buttons on either 
+            side are pressed to increase that players score.
           </p>
         </div>
         <div>
@@ -116,7 +118,25 @@ export default function LogicProject() {
         <div>
           <h4 className="mb-1 text-lg font-semibold">Binary to BCD Subcircuit</h4>
           <p>
-            This subcircuit models the Double Dabble algorithm to covert binary numbers into binary coded decimal numbers.
+            This subcircuit models the Double Dabble algorithm to covert binary numbers into binary coded decimal 
+            numbers. This simplifies the 7 segment display logic and allows for less components per display.
+          </p>
+        </div>
+        <div>
+          <CodeBlock
+            code={``}
+          />
+        </div>
+      </div>
+
+      {/* 7 Segment Display Section */}
+      <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+        <div>
+          <h4 className="mb-1 text-lg font-semibold">7 Segment Display Logic Subcircuit</h4>
+          <p>
+            The 7 segment display has 8 pins which each control 1 light on the display. The logic subcircuit has been 
+            simplified by the truth table below so that each pin only goes high when it is used to make the BCD digit 
+            on the display.
           </p>
         </div>
         <div>
