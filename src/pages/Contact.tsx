@@ -21,7 +21,6 @@ export default function Join() {
         </div >
         <div className="h-10" />
         <div className="flex items-center justify-center w-full max-w-4xl mx-auto py-10">
-          <ContactForm />
         </div>
       </section >
     </>

@@ -39,7 +39,7 @@ export const projectList: ProjectInfo[] = [
     description:
       "A C-based project that simulates a traffic light system, demonstrating embedded systems design and implementation.",
   },
-    {
+  {
     name: "Button Mashing Game",
     path: "button-game",
     image: ButtonGameImg,

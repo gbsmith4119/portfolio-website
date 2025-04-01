@@ -27,187 +27,125 @@ function CodeBlock({ code }: { code: string }) {
 export default function LogicProject() {
   return (
     <section className="p-4">
-      <h3 className="mb-2 text-xl font-bold">Truth Table Generator</h3>
+      <h3 className="mb-2 text-xl font-bold">Button Mashing Game</h3>
       <p className="mb-4">
-        A Python-based tool that automates the creation of truth tables for
-        logical expressions, eliminating the exponential headache of manual
-        table generation.
+        A logism circuit design for a button mashing game where a user competes to press 
+        their button more times than the other user.
       </p>
 
-      {/* Problem Section */}
+      {/* Main Section */}
       <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-2">
         <div>
-          <h4 className="mb-1 text-lg font-semibold">Problem</h4>
+          <h4 className="mb-1 text-lg font-semibold">Main Circuit</h4>
           <p>
-            Creating truth tables by hand becomes impractical as the number of
-            variables grows. With n variables, you need 2ⁿ rows—manageable for 2
-            variables (4 rows) but unfeasible for 10 variables (1024 rows).
+            The main circuit consists of 5 subcircuits which control the user input, timers, 
+            counters, data manipulation, and the 7 segment displays. After each button press, 
+            the value stored in an asynchronous count register is increased by 1. The binary 
+            values stored in each of these registers is then converted into binary coded 
+            decimal and converted again into the signals needed to display each digit on a 
+            7 segment display. Running in parallel to this process is a timer register which 
+            counts down from 30. This counter follows the same sequence as the button presses 
+            going from binary to binary coded decimal to the 7 segment displays. There are two 
+            conditions in which the game will stop. Either one player reaches the maximum score 
+            of 200 button presses or the timer reaches 0. Upon either condition a LED light is 
+            illuminated to indicate a winner and all values are reset to their initial state.
           </p>
         </div>
         <div>
           <CodeBlock
-            code={`// For 2 variables:
-p  q  p ∧ q
-T  T    T
-T  F    F
-F  T    F
-F  F    F`}
+            code={``}
           />
         </div>
       </div>
 
-      {/* Solution Section */}
+      {/* Count Register Section */}
       <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-2">
         <div>
-          <h4 className="mb-1 text-lg font-semibold">Solution</h4>
+          <h4 className="mb-1 text-lg font-semibold">Count Register Subcircuit</h4>
           <p>
-            The generator uses Python to automate the creation of an
-            Excel-compatible CSV file. Users can either create a new truth table
-            or open an existing one. Logical expressions entered by the user are
-            processed, added as headers, and the resulting table is saved for
-            later use.
+            The count register subcircuit is a MOD-200 asynchronous count register. 
+            Both flip flop inputs J and K are set to logic 1 so that they toggle on a clock pulse. 
+            The first flip flop has its clock input connected to the button output while each 
+            subsequent flip flop has it's clock connected to the previous flip flop's inverted output.
+            An AND gate connected to the flip flops containing bits 3, 6, and 7 sets the maximum value 
+            of 200. If this value is reached the gate sets win condition bit for this player to logic 1.
           </p>
         </div>
         <div>
           <CodeBlock
-            code={`from TruthTableObjects import TruthTable
-
-# Initialize with user's name
-TT = TruthTable(input('What is your name:\n> '))
-
-# Choose operation: Create new (C) or Open existing (O)
-file = input('Would you like to (C)reate, (O)pen, or (Q)uit?\n> ').upper()
-if file == 'C':
-    TT.create()
-elif file == 'O':
-    TT.openExisting()`}
+            code={``}
           />
         </div>
       </div>
 
-      {/* Approach Section */}
+      {/* Timer Register Section */}
       <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-2">
         <div>
-          <h4 className="mb-1 text-lg font-semibold">Approach</h4>
-          <ul className="list-disc pl-4">
-            <li>Initialize a TruthTable object</li>
-            <li>Generate a new truth table or open an existing truth table file</li>
-            <li>
-              Process user input to analyze new logical expressions using generated values then add these expressions and their values to the
-              table via a recursive function.
-            </li>
-            <li>Save the table as a CSV (.csv) file for easy access.</li>
-          </ul>
-        </div>
-        <div>
-          <CodeBlock
-            code={`# Process commands for table modification
-cmd = input("New Statement (N), Get Values (G), Print Table (P), or Close (C):\n> ").upper()
-while cmd != 'C':
-    if cmd == 'N':
-        statement = input("Enter logical statement:\n> ")
-        try:
-            TT.statementAnalysis(statement)
-            TT.getHeaderValues(f"({statement})", True)
-        except:
-            print('Invalid input.')
-    elif cmd == 'G':
-        TT.getHeaderValues(input("Header name:\n> "), True)
-    elif cmd == 'P':
-        TT.tablePrint()
-    cmd = input("Command (N/G/P/C):\n> ").upper()`}
-          />
-        </div>
-      </div>
-
-      {/* Object Section */}
-      <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-2">
-        <div>
-          <h4 className="mb-1 text-lg font-semibold">Truth Table Object</h4>
+          <h4 className="mb-1 text-lg font-semibold">Timer Register Subcircuit</h4>
           <p>
-            The Truth Table Object is made up of 7 variables including the user's name, the file's name, the number of rows, the number of columns, a dictionaray 
-            which contains table data, a list which contains all of the current headers, and a list of potential inital headers. The most crutial variable is the 
-            table dictionary. This dictionary has a key for each header in the truth table. The value at this key is a list of strings that correspond to the value 
-            of True or False. On a call of the recursive function statementAnalysis(x), the user inputed string 'x' is broken up into 3 pieces: 'h1', 'op', and 'h2'. 'h1'
-            is the first variable in 'x' while 'h2' is either a new call statementAnalysis(h2) or the last variable in the call. Now that 'h1' and 'h2' have been found 
-            they are inputed as a key into the table dictionary to get the list of values. These values are compared with the operator 'op' in the function 
-            TFCompare(L1, L2, Operator) which returns a list of the compared values. With the new values and the new header 'h1' + 'op' + 'h2', the table is updated with 
-            the header as a key and the list as its value. At the end of the call, a list containing the current comparison values is returned. The result after the intial 
-            call is resolved will be an updated dictionary with all of the truth table keys and values.
+            This subcircuit is a MOD-30 synchronous count register. The AND gates above the 
+            flip flops control the synchronous count logic. The AND gate to the left of the 
+            flip flops controls the enable logic and the AND gate on the right side controls 
+            the win condition logic.
           </p>
         </div>
         <div>
           <CodeBlock
-            code={`def statementAnalysis(self, x):
-      if not self.statementIsValid(x):
-          print('Invalid statement. Please try again.')
-          return
-      x = x.replace(' ', '')
-      if x[0] != '(':
-          x = '(' + x + ')'
-      
-      op = str()
-      h1 = str()
-      h1Values = list()
-      h2 = str()
-      h2Values = list()
-
-      if x[1] == '~':
-          op = x[3]
-          h1 = x[2]
-          h1Values = self.negateList(self.table[h1])
-          h1 = '~' + h1
-      elif x[1] in self.table:
-          op = x[2]
-          h1 = x[1]
-          h1Values = self.table[h1]
-
-      i = x.count('(', 1)
-      if i > 0:
-          h2 = x[x.index('(', 1):-1]
-          h2Values = self.statementAnalysis(h2)
-      else:
-          opIndex = x.index(op)
-          if x[opIndex + 1] == '~':
-              h2 = x[opIndex+2]
-              h2Values = self.negateList(self.table[h2])
-              h2 = '~' + h2
-          else:
-              h2 = x[opIndex+1]
-              h2Values = self.table[h2]
-
-      final = '(%s%s%s)' % (h1, op, h2)
-      finalValue = self.TFCompare(h1Values, h2Values, op)
-      self.table.update({final : finalValue})
-      self.table_check.append(final)
-      self.tablePrint(col=final)
-      return finalValue`}
+            code={``}
           />
         </div>
       </div>
 
-      {/* Results Section */}
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+      {/* UI Section */}
+      <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-2">
         <div>
-          <h4 className="mb-1 text-lg font-semibold">Results</h4>
+          <h4 className="mb-1 text-lg font-semibold">User Interface Subcircuit</h4>
           <p>
-            The Truth Table Generator successfully automates truth table
-            creation. It handles file operations, processes logical expressions,
-            and outputs a complete, user-friendly Excel file. This streamlines
-            what was once an arduous manual task.
+            The user interface subcircuit consists of 8 Seven Segment Displays which show each player’s score as 
+            well as the time remaining. One button input in the center starts the game. Then the buttons on either 
+            side are pressed to increase that players score.
           </p>
         </div>
         <div>
           <CodeBlock
-            code={`# Save and cleanup
-save = input("Save changes? (Y/n):\n> ").upper()
-if save == 'Y':
-    TT.save2file()
-    print('Changes Saved!')
-TT.clearTable()`}
+            code={``}
           />
         </div>
       </div>
+
+      {/* Binary to BCD Section */}
+      <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+        <div>
+          <h4 className="mb-1 text-lg font-semibold">Binary to BCD Subcircuit</h4>
+          <p>
+            This subcircuit models the Double Dabble algorithm to covert binary numbers into binary coded decimal 
+            numbers. This simplifies the 7 segment display logic and allows for less components per display.
+          </p>
+        </div>
+        <div>
+          <CodeBlock
+            code={``}
+          />
+        </div>
+      </div>
+
+      {/* 7 Segment Display Section */}
+      <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+        <div>
+          <h4 className="mb-1 text-lg font-semibold">7 Segment Display Logic Subcircuit</h4>
+          <p>
+            The 7 segment display has 8 pins which each control 1 light on the display. The logic subcircuit has been 
+            simplified by the truth table below so that each pin only goes high when it is used to make the BCD digit 
+            on the display.
+          </p>
+        </div>
+        <div>
+          <CodeBlock
+            code={``}
+          />
+        </div>
+      </div>
+
     </section>
   );
 }

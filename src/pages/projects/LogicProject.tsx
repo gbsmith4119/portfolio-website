@@ -125,14 +125,14 @@ while cmd != 'C':
         <div>
           <h4 className="mb-1 text-lg font-semibold">Truth Table Object</h4>
           <p>
-            The Truth Table Object is made up of 7 variables including the user's name, the file's name, the number of rows, the number of columns, a dictionaray 
-            which contains table data, a list which contains all of the current headers, and a list of potential inital headers. The most crutial variable is the 
-            table dictionary. This dictionary has a key for each header in the truth table. The value at this key is a list of strings that correspond to the value 
+            The Truth Table Object is made up of 7 variables including the user's name, the file's name, the number of rows, the number of columns, a dictionaray
+            which contains table data, a list which contains all of the current headers, and a list of potential inital headers. The most crutial variable is the
+            table dictionary. This dictionary has a key for each header in the truth table. The value at this key is a list of strings that correspond to the value
             of True or False. On a call of the recursive function statementAnalysis(x), the user inputed string 'x' is broken up into 3 pieces: 'h1', 'op', and 'h2'. 'h1'
-            is the first variable in 'x' while 'h2' is either a new call statementAnalysis(h2) or the last variable in the call. Now that 'h1' and 'h2' have been found 
-            they are inputed as a key into the table dictionary to get the list of values. These values are compared with the operator 'op' in the function 
-            TFCompare(L1, L2, Operator) which returns a list of the compared values. With the new values and the new header 'h1' + 'op' + 'h2', the table is updated with 
-            the header as a key and the list as its value. At the end of the call, a list containing the current comparison values is returned. The result after the intial 
+            is the first variable in 'x' while 'h2' is either a new call statementAnalysis(h2) or the last variable in the call. Now that 'h1' and 'h2' have been found
+            they are inputed as a key into the table dictionary to get the list of values. These values are compared with the operator 'op' in the function
+            TFCompare(L1, L2, Operator) which returns a list of the compared values. With the new values and the new header 'h1' + 'op' + 'h2', the table is updated with
+            the header as a key and the list as its value. At the end of the call, a list containing the current comparison values is returned. The result after the intial
             call is resolved will be an updated dictionary with all of the truth table keys and values.
           </p>
         </div>
@@ -208,6 +208,28 @@ TT.clearTable()`}
           />
         </div>
       </div>
+      {/* Example Section */}
+      <h4 className="mb-1 text-lg font-semibold">Example</h4>
+
+      <div className="grid grid-cols-2 gap-4 md:grid-cols-3 ">
+        {[TT1, TT2, TT3, TT4, TT5, TT6].map((image, index) => (
+
+          <img
+            src={image}
+            alt={`Example ${index + 1}`}
+            className="rounded-lg shadow-md object-fill justify-center mx-auto my-auto"
+          />
+        ))}
+      </div>
+
     </section>
   );
 }
+
+
+import TT1 from "@/assets/images/TruthTables/TruthTable_CMD_1.png";
+import TT2 from "@/assets/images/TruthTables/TruthTable_CMD_2.png";
+import TT3 from "@/assets/images/TruthTables/TruthTable_CMD_3.png";
+import TT4 from "@/assets/images/TruthTables/TruthTable_CMD_4.png";
+import TT5 from "@/assets/images/TruthTables/TruthTable_CMD_5.png";
+import TT6 from "@/assets/images/TruthTables/TruthTable_CMD_6.png";
