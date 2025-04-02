@@ -1,11 +1,11 @@
 import CupAnimation from "@/assets/images/solidworks/gsmith_P3_Animation.mp4";
 import P1Img from "@/assets/images/solidworks/gsmith_P1_SV.png";
 import FEA_Img from "@/assets/images/solidworks/gsmith_P3_FEA_Analysis.png";
-import Bottle from "src/assets/images/solidworks/BottleProject.png";
-import Jack from "src/assets/images/solidworks/CarJack.png";
-import Jack_Exp from "src/assets/images/solidworks/CarJackExploded.png";
-import Stand from "src/assets/images/solidworks/DisplayStand.png";
-import StandCup from "src/assets/images/solidworks/DisplayStand+Cup.png";
+import Bottle from "@/assets/images/solidworks/BottleProject.png";
+import Jack from "@/assets/images/solidworks/CarJack.png";
+import Jack_Exp from "@/assets/images/solidworks/CarJackExploded.png";
+import Stand from "@/assets/images/solidworks/DisplayStand.png";
+import StandCup from "@/assets/images/solidworks/DisplayStand+Cup.png";
 
 
 export default function SolidworksProjects() {
