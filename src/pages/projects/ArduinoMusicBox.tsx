@@ -24,12 +24,17 @@ function CodeBlock({ code }: { code: string }) {
   );
 }
 
+
+import MusicBox from "@/assets/images/MusicBox.png"
+import MusicBoxPrinting from "@/assets/images/MusicBox/MusicBoxPrinting.png";
+import MusicBoxCircuit from "@/assets/images/MusicBox/MusicBoxCircuit.jpg";
+
 export default function LogicProject() {
   return (
     <section className="p-4">
       <h3 className="mb-2 text-xl font-bold">Arduino Music Box</h3>
       <p className="mb-4">
-        An Arduino based music box that uses a PWM signal to drive speakers that play audio 
+        An Arduino based music box that uses a PWM signal to drive speakers that play audio
         from an SD card.
       </p>
 
@@ -38,54 +43,48 @@ export default function LogicProject() {
         <div>
           <h4 className="mb-1 text-lg font-semibold">Inspiration</h4>
           <p>
-            While christmas shopping for my girlfriend I found a music box which played a song 
-            from La La Land, one of her favorite movies. It seemed like the perfect gift until I 
-            realized the specific song it played was her least favorite from the movie. I continued 
+            While christmas shopping for my girlfriend I found a music box which played a song
+            from La La Land, one of her favorite movies. It seemed like the perfect gift until I
+            realized the specific song it played was her least favorite from the movie. I continued
             shopping around but never found one with her favorite song from La La Land.
           </p>
-        </div>
-        <div>
-          <CodeBlock
-            code={``}
-          />
-        </div>
-      </div>
 
-      {/* Solution Section */}
-      <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-2">
-        <div>
+
+        </div>
+        <img src={MusicBox} alt="Music Box" className="w-full h-auto rounded-lg border-4 border-black" />
+
+        <div >
           <h4 className="mb-1 text-lg font-semibold">Solution</h4>
           <p>
-            Taking matters into my own hands I decided to create a digital music box 
-            that could be loaded with all of her favorite songs. I integrated an Arduino 
-            Uno R3, speakers, and an SD card module to read songs from an SD card and translate 
-            them to a PWM signal. I designed a case for the components in solidworks and used 
+            Taking matters into my own hands I decided to create a digital music box
+            that could be loaded with all of her favorite songs. I integrated an Arduino
+            Uno R3, speakers, and an SD card module to read songs from an SD card and translate
+            them to a PWM signal. I designed a case for the components in solidworks and used
             my 3D printer to bring the designs to life. The last thing it needed was a fresh coat
-            of paint which I knew she would love to paint herself. I gifted her the music box as well as 
+            of paint which I knew she would love to paint herself. I gifted her the music box as well as
             some acrylic paint and we completed the project together.
           </p>
+
+          <img src={MusicBoxPrinting} alt="Main Circuit" className="w-full h-auto rounded-lg border-4 border-black" />
         </div>
-        <div>
-          <CodeBlock
-            code={``}
-          />
-        </div>
+
+        <img src={MusicBoxCircuit} alt="Main Circuit" className="w-full h-auto rounded-lg border-4 border-black" />
       </div>
 
+
       {/* Approach Section */}
-      <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+      <div className="mb-6 flex flex-col gap-4 ">
         <div>
           <h4 className="mb-1 text-lg font-semibold">Arduino Code</h4>
           <p>
-            The code uses the TMRpcm and SPI libraries to assist with PWM signal generation and SD card 
+            The code uses the TMRpcm and SPI libraries to assist with PWM signal generation and SD card
             communication. After setting up all values, the main loop sets the speaker pin low if no audio is playing.
-            Upon a button press an interrupt it triggered which prompts the TMRpcm object 'sound' to play the next song 
+            Upon a button press an interrupt it triggered which prompts the TMRpcm object 'sound' to play the next song
             on the SD card.
           </p>
         </div>
-        <div>
-          <CodeBlock
-            code={`#include <TMRpcm.h>
+        <CodeBlock
+          code={`#include <TMRpcm.h>
 #include <SPI.h>
 
 #define SD_ChipSelectPin 4
@@ -181,23 +180,7 @@ void loop() {
     digitalWrite(sound.speakerPin, LOW);
   }
 }`}
-          />
-        </div>
-      </div>
-
-      {/* Object Section */}
-      <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-2">
-        <div>
-          <h4 className="mb-1 text-lg font-semibold">Demonstration</h4>
-          <p>
-            
-          </p>
-        </div>
-        <div>
-          <CodeBlock
-            code={``}
-          />
-        </div>
+        />
       </div>
     </section>
   );

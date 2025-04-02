@@ -5,32 +5,15 @@ import FEA_Img from "@/assets/images/solidworks/gsmith_P3_FEA_Analysis.png";
 
 export default function SolidworksProjects() {
   return (
-    <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-2">
-      <div>
-        <h3>Project 1</h3>
-        <p>A trophy from </p>
-      </div>
+    <>
+      <h3 >Solidworks Projects</h3>
       <MediaList mediaFiles={[
         CupAnimation,
-      ]} />
-
-
-      <div>
-        <h3>Project 2</h3>
-        <p>A trophy from </p>
-      </div>
-      <MediaList mediaFiles={[
+        FEA_Img,
         P1Img,
       ]} />
 
-      <div>
-        <h3>Project 3</h3>
-        <p>A trophy from </p>
-      </div>
-      <MediaList mediaFiles={[
-        FEA_Img,
-      ]} />
-    </div>
+    </>
   );
 }
 
@@ -46,7 +29,7 @@ interface MediaListProps {
 
 export const MediaList = ({ mediaFiles }: MediaListProps) => {
   return (
-    <div className="flex flex-wrap gap-4 justify-center">
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 justify-center">
       {mediaFiles.map((src, index) => (
         <div
           key={index}
