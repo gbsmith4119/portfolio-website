@@ -21,24 +21,27 @@ export default function SolidworksProjects() {
             CupAnimation,
             FEA_Img,
           ]} />
-      </div>
+        </div>
 
-      <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-2">
-        <div>
-          <h4 className="mb-1 text-lg font-semibold">Car Jack</h4>
-          <MediaList mediaFiles={[
-            Jack,
-            Jack_Exp,
-          ]} />
-      </div>
+        <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+          <div>
+            <h4 className="mb-1 text-lg font-semibold">Car Jack</h4>
+            <MediaList mediaFiles={[
+              Jack,
+              Jack_Exp,
+            ]} />
+          </div>
 
-      <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-2">
-        <div>
-          <h4 className="mb-1 text-lg font-semibold">Pumpkin Water Bottle</h4>
-          <MediaList mediaFiles={[
-            Bottle,
-            P1Img,
-          ]} />
+          <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+            <div>
+              <h4 className="mb-1 text-lg font-semibold">Pumpkin Water Bottle</h4>
+              <MediaList mediaFiles={[
+                Bottle,
+                P1Img,
+              ]} />
+            </div>
+          </div>
+        </div>
       </div>
     </>
   );
