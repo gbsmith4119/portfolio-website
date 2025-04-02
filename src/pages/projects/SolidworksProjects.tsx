@@ -21,6 +21,7 @@ export default function SolidworksProjects() {
             CupAnimation,
             FEA_Img,
           ]} />
+        </div>
       </div>
 
       <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -30,6 +31,7 @@ export default function SolidworksProjects() {
             Jack,
             Jack_Exp,
           ]} />
+        </div>
       </div>
 
       <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -39,6 +41,7 @@ export default function SolidworksProjects() {
             Bottle,
             P1Img,
           ]} />
+        </div>
       </div>
     </>
   );
