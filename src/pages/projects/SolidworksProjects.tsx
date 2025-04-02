@@ -11,26 +11,35 @@ import StandCup from "@/assets/images/solidworks/DisplayStand+Cup.png";
 export default function SolidworksProjects() {
   return (
     <>
-      <h3 >Solidworks Projects</h3>
-      <h4 className="mb-1 text-lg font-semibold">Display Stand</h4>
-      <MediaList mediaFiles={[
-        Stand,
-        StandCup,
-        CupAnimation,
-        FEA_Img,
-      ]} />
-      
-      <h4 className="mb-1 text-lg font-semibold">Car Jack</h4>
-      <MediaList mediaFiles={[
-        Jack,
-        Jack_Exp,
-      ]} />
-      
-      <h4 className="mb-1 text-lg font-semibold">Pumpkin Water Bottle</h4>
-      <MediaList mediaFiles={[
-        Bottle,
-        P1Img,
-      ]} />
+      <h3 className="mb-2 text-xl font-bold">Solidworks Projects</h3>
+      <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+        <div>
+          <h4 className="mb-1 text-lg font-semibold">Display Stand</h4>
+          <MediaList mediaFiles={[
+            Stand,
+            StandCup,
+            CupAnimation,
+            FEA_Img,
+          ]} />
+      </div>
+
+      <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+        <div>
+          <h4 className="mb-1 text-lg font-semibold">Car Jack</h4>
+          <MediaList mediaFiles={[
+            Jack,
+            Jack_Exp,
+          ]} />
+      </div>
+
+      <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+        <div>
+          <h4 className="mb-1 text-lg font-semibold">Pumpkin Water Bottle</h4>
+          <MediaList mediaFiles={[
+            Bottle,
+            P1Img,
+          ]} />
+      </div>
     </>
   );
 }
