@@ -15,30 +15,36 @@ export default function SolidworksProjects() {
       <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-2">
         <div>
           <h4 className="mb-1 text-lg font-semibold">Display Stand</h4>
+          <br />
           <MediaList mediaFiles={[
             Stand,
             StandCup,
             CupAnimation,
             FEA_Img,
           ]} />
+          <br /><br />
         </div>
 
         <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-2">
           <div>
             <h4 className="mb-1 text-lg font-semibold">Car Jack</h4>
+            <br />
             <MediaList mediaFiles={[
               Jack,
               Jack_Exp,
             ]} />
+            <br /><br />
           </div>
 
           <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-2">
             <div>
               <h4 className="mb-1 text-lg font-semibold">Pumpkin Water Bottle</h4>
+              <br />
               <MediaList mediaFiles={[
                 Bottle,
                 P1Img,
               ]} />
+              <br /><br />
             </div>
           </div>
         </div>
