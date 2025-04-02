@@ -9,7 +9,7 @@ export default function Join() {
   return (
     <>
       <section className="item-center flex md:flex-row flex-col h-screen ">
-        < div className="md:pt-30 bg-gray-200 px-10 py-5" >
+        < div className="pt-30 px-10 py-5" >
           <h1 className="text-2xl font-bold">
             Contact Me
           </h1>
