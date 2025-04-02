@@ -55,9 +55,9 @@ export default function Home() {
             <br /><br /></p>
           <h2 className="text-4xl font-bold mb-4">My Projects</h2>
           <p className="text-lg max-w-2xl">
-            Of the many projects I have completed, my favorite are the <Link to="/projects/LogicProject" className="text-accent font-bold">Truth Table Generator</Link> project, 
-            the <Link to="/projects/ButtonGame" className="text-accent font-bold">Button Game</Link> project, and the
-             <Link to="/projects/SolidworksProjects" className="text-accent font-bold"> Solidworks Display Stand</Link> project. These projects and many more can be found doccumented on 
+            Of the many projects I have completed, my favorite are the <Link to="/projects/truth-table" className="text-accent font-bold">Truth Table Generator</Link> project, 
+            the <Link to="/projects/button-game" className="text-accent font-bold">Button Game</Link> project, and the
+             <Link to="/projects/solidworks" className="text-accent font-bold"> Solidworks Display Stand</Link> project. These projects and many more can be found doccumented on 
             the Project page.</p>
         </div>
         <div className=" flex flex-row">
