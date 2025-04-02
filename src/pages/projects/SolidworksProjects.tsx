@@ -1,18 +1,36 @@
 import CupAnimation from "@/assets/images/solidworks/gsmith_P3_Animation.mp4";
 import P1Img from "@/assets/images/solidworks/gsmith_P1_SV.png";
 import FEA_Img from "@/assets/images/solidworks/gsmith_P3_FEA_Analysis.png";
+import Bottle from "src/assets/images/solidworks/BottleProject.png";
+import Jack from "src/assets/images/solidworks/CarJack.png";
+import Jack_Exp from "src/assets/images/solidworks/CarJackExploded.png";
+import Stand from "src/assets/images/solidworks/DisplayStand.png";
+import StandCup from "src/assets/images/solidworks/DisplayStand+Cup.png";
 
 
 export default function SolidworksProjects() {
   return (
     <>
       <h3 >Solidworks Projects</h3>
+      <h4 className="mb-1 text-lg font-semibold">Display Stand</h4>
       <MediaList mediaFiles={[
+        Stand,
+        StandCup,
         CupAnimation,
         FEA_Img,
+      ]} />
+      
+      <h4 className="mb-1 text-lg font-semibold">Car Jack</h4>
+      <MediaList mediaFiles={[
+        Jack,
+        Jack_Exp,
+      ]} />
+      
+      <h4 className="mb-1 text-lg font-semibold">Pumpkin Water Bottle</h4>
+      <MediaList mediaFiles={[
+        Bottle,
         P1Img,
       ]} />
-
     </>
   );
 }
