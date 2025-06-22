@@ -55,7 +55,7 @@ export default function Home() {
             <br /><br /></p>
           <h2 className="text-4xl font-bold mb-4">My Projects</h2>
           <p className="text-lg max-w-2xl">
-            Of the many projects I have completed my top 3 have been the <Link to="/projects/truth-tables" className="text-accent font-bold">Truth Table Generator</Link> project, 
+            Of the many projects I have completed my top 3 have been the <Link to="/projects/neural-network" className="text-accent font-bold">Neural Network</Link> project, 
             the <Link to="/projects/truth-tables" className="text-accent font-bold">Button Game</Link> project, and the
              <Link to="/projects/truth-tables" className="text-accent font-bold"> Solidworks Display Stand</Link> project. These projects and many more can be found doccumented on 
             the Project page.</p>
