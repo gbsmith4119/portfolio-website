@@ -40,7 +40,7 @@
   --color-chao: #9b7e46;
   --color-primary: #00411F;
   --color-secondary: #419D78;
-  --color-accent: #F29559;
+  --color-accent: #2ab7ca;
   --color-light: #FFFFFF;
   /* Used for light backgrounds */
   --color-medium: #E6E8E6;
@@ -67,7 +67,7 @@
   }
 
   h4 {
-    @apply text-blue-500 font-semibold;
+    @apply text-accent font-semibold;
   }
 
   p {

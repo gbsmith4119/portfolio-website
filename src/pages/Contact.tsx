@@ -19,6 +19,7 @@ export default function Join() {
           Email: <span className="rounded-sm bg-medium/80 px-1">gbsmith4119@gmail.com</span><br />
           Phone: <span className="rounded-sm bg-medium/80 px-1">(864)-714-9229</span><br />
         </div >
+
         <div className="h-10" />
         <div className="flex items-center justify-center w-full max-w-4xl mx-auto py-10">
         </div>
