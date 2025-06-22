@@ -13,7 +13,7 @@ import TrafficlightProjectImg from "@/assets/images/Board.jpg"; // Replace with 
 import ButtonGameImg from "@/assets/images/ButtonGameCircuit.png"
 import RaindropSimulatorImg from "@/assets/images/MATLABsim.png"
 import MusicBoxImg from "@/assets/images/MusicBox.png"
-import NeuralNetworkImg from "@/assets/images/3Blue1Brown_NeuralNetwork_IMG.png"
+import NeuralNetworkImg from "@/assets/images/NeuralNetwork/3Blue1Brown_NeuralNetwork_IMG.png"
 
 export const projectList: ProjectInfo[] = [
   {
