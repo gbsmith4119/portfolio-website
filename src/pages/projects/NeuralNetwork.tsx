@@ -40,7 +40,7 @@ export default function NeuralNetwork() {
             Artifical Intellegence, Machine Learning, and Neural Networks are fascinating topics but
             they are usually portrayed as a black box that no one really understands. While this is 
             technically correct to an extent, it discouraged me from ever persuing the topic. However
-            recently I came across an amazing <a href="https://youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi&si=ugqKwwc9CNiDfP_m">
+            recently I came across an amazing <a href="https://youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi&si=ugqKwwc9CNiDfP_m" className="text-accent font-bold">
             3Blue1Brown video series</a> on youtube which walks through the theory, intuition, and 
             calculus behind neural networks. The series shined a spotlight on just how amazing and 
             surprisingly simple neural networks. With this new inspiration I decided to make my own
