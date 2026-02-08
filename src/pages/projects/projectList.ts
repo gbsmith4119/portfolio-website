@@ -14,8 +14,18 @@ import ButtonGameImg from "@/assets/images/ButtonGameCircuit.png"
 import RaindropSimulatorImg from "@/assets/images/MATLABsim.png"
 import MusicBoxImg from "@/assets/images/MusicBox.png"
 import NeuralNetworkImg from "@/assets/images/NeuralNetwork/3Blue1Brown_NeuralNetwork_IMG.png"
+import ESP32WebServerImg from "@/assets/images/WebLED/ESP32_Circuit.jpg"
+import MotionLEDImg from "@/assets/images/MotionLED/motionLED.png"
 
 export const projectList: ProjectInfo[] = [
+  {
+    name: "Arduino Music Box",
+    path: "music-box",
+    image: MusicBoxImg,
+    component: "ArduinoMusicBox",
+    description:
+      "An Arduino based music box that uses a PWM signal to drive speakers that play audio from an SD card.",
+  },
   {
     name: "Python Neural Network",
     path: "neural-network",
@@ -23,6 +33,22 @@ export const projectList: ProjectInfo[] = [
     component: "NeuralNetwork",
     description:
       "A neural network capable of classifying handwritten numbers.",
+  },
+  {
+    name: "Motion Activated LED",
+    path: "motion-led",
+    image: MotionLEDImg,
+    component: "MotionLED",
+    description:
+      "An ESP32 microcontroller that turns on an LED when motion is detected.",
+  },
+  {
+    name: "Web Server Controlled LEDs",
+    path: "web-led",
+    image: ESP32WebServerImg,
+    component: "ESP32WebServerLED",
+    description:
+      "A web server running on an ESP32 microcontroller that can control LEDs.",
   },
   {
     name: "Truth Table Generator",
@@ -55,14 +81,6 @@ export const projectList: ProjectInfo[] = [
     component: "ButtonGame",
     description:
       "A Logism circuit design for a button mashing game where a user competes to press their button more times than the other user.",
-  },
-  {
-    name: "Arduino Music Box",
-    path: "music-box",
-    image: MusicBoxImg,
-    component: "ArduinoMusicBox",
-    description:
-      "An Arduino based music box that uses a PWM signal to drive speakers that play audio from an SD card.",
   },
   {
     name: "MATLAB Raindrop Simulator",
