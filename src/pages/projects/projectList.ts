@@ -6,7 +6,6 @@ interface ProjectInfo {
   description: string;
 }
 
-
 import TruthTableImg from "@/assets/images/TruthTable.png"; // Make sure to replace with the actual path to your image
 import SolidworksProjectsImg from "@/assets/images/Solidworks.png"; // Replace with the actual path to your image
 import TrafficlightProjectImg from "@/assets/images/Board.jpg"; // Replace with the actual path to your image
@@ -16,8 +15,17 @@ import MusicBoxImg from "@/assets/images/MusicBox.png"
 import NeuralNetworkImg from "@/assets/images/NeuralNetwork/3Blue1Brown_NeuralNetwork_IMG.png"
 import ESP32WebServerImg from "@/assets/images/WebLED/ESP32_Circuit.jpg"
 import MotionLEDImg from "@/assets/images/MotionLED/motionLED.png"
+import TempServer from "@/assets/images/TempSensorServer/Hardware.jpeg"
 
 export const projectList: ProjectInfo[] = [
+  {
+    name: "Temperature Sensor Server",
+    path: "temp-server",
+    image: TempServer,
+    component: "ESP32TempSensorServer",
+    description:
+      "An ESP32 server that sends temperature sensor information to a client device.",
+  },
   {
     name: "Arduino Music Box",
     path: "music-box",
