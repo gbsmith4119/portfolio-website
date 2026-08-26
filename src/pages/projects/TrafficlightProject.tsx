@@ -34,7 +34,7 @@ function CodeBlock({ code }: { code: string }) {
 export default function TrafficlightProject() {
   return (
     <section className="p-4">
-      <h3 className="mb-2 text-xl font-bold">Trafficlight Project - LAB 6 - ENEE 211</h3>
+      <h3 className="mb-2 text-xl font-bold">Trafficlight Project - Embedded Systems - LAB 6 </h3>
       <p className="mb-4">Grayson Smith and Gabrielle Rodriguez</p>
 
       <h4 className="mb-2 text-lg font-semibold">Abstract</h4>

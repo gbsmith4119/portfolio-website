@@ -6,7 +6,6 @@ import Header from "@/components/Header";
 export default function Home() {
   return (
     <>
-
       <section className="text-sand relative flex h-screen flex-col ">
 
         <Header />
@@ -37,28 +36,32 @@ export default function Home() {
           ↓ read more
         </p>
       </section>
-      <section className="flex flex-col md:flex-row items-center max-w-7xl bg-gray-100 justify-center px-5  py-10">
+      <section className="flex flex-col items-center w-full bg-gray-100 justify-center px-5 py-10">
+        <div className="w-full max-w-7xl flex flex-col md:flex-row items-center">
         {/* About me */}
         <div className="flex flex-col">
           <h2 className="text-4xl font-bold mb-4">About Me</h2>
           <p className="text-lg max-w-2xl">
-            Hi, I'm Grayson Smith, a passionate Computer Engineering student at Anderson University with a love for embedded systems and product design.
-            I enjoy solving complex problems, learning new skills, and building projects that make a difference in people's lives.
+            Hi, my name is Grayson Smith. I'm a Computer Engineering student at Anderson University with a passion for embedded systems and product design.
+            My life goal is to use my skills in engineering to solve complex problems with elegant and efficent solutions. 
             <br /><br /></p>
           <h2 className="text-4xl font-bold mb-4">My Journey</h2>
           <p className="text-lg max-w-2xl">
             I first fell in love with computers in high school and started teaching myself Python. After being inspired by YouTube
-            creators like Mark Rober and JLaservideo, I bought an Arduino Kit and started attempting to make my own projects. I had many 
-            failed attempts at first, but I learned something new each time. I got accepted into Anderson University as a Computer Engineering 
-            student and immediately knew that this degree is what God planned for me. Every class teaches me something new which then 
-            gives me another project idea. Since coming to Anderson, I have completed many projects and labs, both for class and for fun.
+            creators like Mark Rober and JLaservideo, I bought an Arduino Kit and started attempting to make my own projects. It was a struggle
+            to get a simple motion sensor program working but every roadblock taught me something new each time. I got accepted into Anderson 
+            University as a Computer Engineering student and immediately knew that this degree was what God planned for me. Every class teaches 
+            me something new, which gives me another project idea. My courses in embedded systems, microcontroller interfacing, data structures, 
+            and control systems have inspired many ideas and gave me the foundational knowledge I apply on my projects. For example, my
+            <Link to="/projects/music-box" className="text-accent font-bold"> Arduino Music Box</Link> project was inspired by a lab in embedded systems
+            where we generated sound tones on a PIC32 microcontroller.
             <br /><br /></p>
           <h2 className="text-4xl font-bold mb-4">My Projects</h2>
           <p className="text-lg max-w-2xl">
-            Of the many projects I have completed, my favorite are the <Link to="/projects/truth-table" className="text-accent font-bold">Truth Table Generator</Link> project, 
-            the <Link to="/projects/button-game" className="text-accent font-bold">Button Game</Link> project, and the
+            Out of all my projects, my 3 favorite are the <Link to="/projects/neural-network" className="text-accent font-bold">Neural Network</Link> project, 
+            the <Link to="/projects/web-led" className="text-accent font-bold">Web Server Controlled LED</Link> project, and the
              <Link to="/projects/solidworks" className="text-accent font-bold"> Solidworks Display Stand</Link> project. These projects and many more can be found doccumented on 
-            the Project page.</p>
+            the <Link to="/projects" className="text-accent font-bold"> projects</Link> page.</p>
         </div>
         <div className=" flex flex-row">
           <div className="flex flex-row md:flex-col ml-10 gap-10">
@@ -69,6 +72,7 @@ export default function Home() {
               <Link to="/contact">Connect with Me</Link>
             </button>
           </div>
+        </div>
         </div>
       </section>
     </>

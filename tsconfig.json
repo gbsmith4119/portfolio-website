@@ -24,7 +24,8 @@
     /* JSX/React */
     "jsx": "react-jsx",
     "types": [
-      "react"
+      "react",
+      "react/jsx-runtime"
     ],
     /* Paths */
     "baseUrl": ".",
