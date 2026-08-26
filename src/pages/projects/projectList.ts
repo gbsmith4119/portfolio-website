@@ -13,6 +13,10 @@ import TrafficlightProjectImg from "@/assets/images/Board.jpg"; // Replace with 
 import ButtonGameImg from "@/assets/images/ButtonGameCircuit.png"
 import RaindropSimulatorImg from "@/assets/images/MATLABsim.png"
 import MusicBoxImg from "@/assets/images/MusicBox.png"
+<<<<<<< Updated upstream
+=======
+import NeuralNetworkImg from "@/assets/images/NeuralNetwork/3Blue1Brown_NeuralNetwork_IMG.png"
+>>>>>>> Stashed changes
 
 export const projectList: ProjectInfo[] = [
   {

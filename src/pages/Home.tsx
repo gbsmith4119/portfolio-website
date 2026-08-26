@@ -30,7 +30,7 @@ export default function Home() {
           <p className="flex items-center text-2xl md:pl-10 text-center">
             Design • Code • Impact
             <br />
-            Computer Engineering Student & Maker
+            Electrical Engineering Student & Maker
           </p>
         </div>
         <p className="absolute bottom-10 left-1/2 -translate-x-1/2 transform text-xl">
