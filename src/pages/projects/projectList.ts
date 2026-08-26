@@ -12,17 +12,11 @@ import TrafficlightProjectImg from "@/assets/images/Board.jpg"; // Replace with 
 import ButtonGameImg from "@/assets/images/ButtonGameCircuit.png"
 import RaindropSimulatorImg from "@/assets/images/MATLABsim.png"
 import MusicBoxImg from "@/assets/images/MusicBox.png"
-<<<<<<< HEAD
-<<<<<<< Updated upstream
-=======
-import NeuralNetworkImg from "@/assets/images/NeuralNetwork/3Blue1Brown_NeuralNetwork_IMG.png"
->>>>>>> Stashed changes
-=======
 import NeuralNetworkImg from "@/assets/images/NeuralNetwork/3Blue1Brown_NeuralNetwork_IMG.png"
 import ESP32WebServerImg from "@/assets/images/WebLED/ESP32_Circuit.jpg"
 import MotionLEDImg from "@/assets/images/MotionLED/motionLED.png"
 import TempServer from "@/assets/images/TempSensorServer/Hardware.jpeg"
->>>>>>> 3b479a7a84d1a465d4ef3eeb7daa8ba868315c2e
+
 
 export const projectList: ProjectInfo[] = [
   {
