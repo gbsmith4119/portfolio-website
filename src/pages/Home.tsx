@@ -42,7 +42,7 @@ export default function Home() {
         <div className="flex flex-col">
           <h2 className="text-4xl font-bold mb-4">About Me</h2>
           <p className="text-lg max-w-2xl">
-            Hi, my name is Grayson Smith. I'm a Computer Engineering student at Anderson University with a passion for embedded systems and product design.
+            Hi, my name is Grayson Smith. I'm an Electrical Engineering student at Anderson University with a passion for embedded systems and product design.
             My life goal is to use my skills in engineering to solve complex problems with elegant and efficent solutions. 
             <br /><br /></p>
           <h2 className="text-4xl font-bold mb-4">My Journey</h2>
@@ -50,7 +50,7 @@ export default function Home() {
             I first fell in love with computers in high school and started teaching myself Python. After being inspired by YouTube
             creators like Mark Rober and JLaservideo, I bought an Arduino Kit and started attempting to make my own projects. It was a struggle
             to get a simple motion sensor program working but every roadblock taught me something new each time. I got accepted into Anderson 
-            University as a Computer Engineering student and immediately knew that this degree was what God planned for me. Every class teaches 
+            University as an Electrical Engineering student and immediately knew that this degree was what God planned for me. Every class teaches 
             me something new, which gives me another project idea. My courses in embedded systems, microcontroller interfacing, data structures, 
             and control systems have inspired many ideas and gave me the foundational knowledge I apply on my projects. For example, my
             <Link to="/projects/music-box" className="text-accent font-bold"> Arduino Music Box</Link> project was inspired by a lab in embedded systems
